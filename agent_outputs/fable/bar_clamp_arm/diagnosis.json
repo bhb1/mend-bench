@@ -1,0 +1,8 @@
+{
+ "failure_location": [
+  -14.3,
+  -5.3,
+  3.3
+ ],
+ "cause": "Cantilever bending: ring bore held on a shaft, load on the bolted pad (two small holes) pushing the pad in -Z (normal to the pad face). Peak tensile bending stress at the sharp arm-to-ring junction on the tension (+Z) face of the arm; brittle PLA cracked there across the arm root, plane normal ~ arm axis (X)."
+}

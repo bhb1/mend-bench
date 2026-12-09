@@ -1,0 +1,219 @@
+{
+  "part_id": "lifting_lug",
+  "restore": {
+    "valid": true,
+    "reason": "ok",
+    "score": 0.9996,
+    "iou": 0.9992,
+    "chamfer_mm": 0.3344,
+    "fracture_zone_chamfer_mm": 0.334,
+    "interfaces": {
+      "per_interface": {
+        "bolt_0": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "bolt_1": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "bolt_2": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "bolt_3": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "eye": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "base_face": {
+          "pass_rate": 1.0,
+          "ok": true
+        }
+      },
+      "all_ok": true,
+      "mean_pass_rate": 1.0
+    },
+    "volume_ratio": 1.0,
+    "alignment_rms_mm": 0.3243
+  },
+  "pose": {
+    "symmetric_poses": 2,
+    "chosen": 1,
+    "chosen_by": "loads",
+    "scores": [
+      0.6667,
+      1.0
+    ]
+  },
+  "reinforce": {
+    "valid": true,
+    "reason": "ok",
+    "alignment": "restored_frame",
+    "interfaces": {
+      "per_interface": {
+        "bolt_0": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "bolt_1": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "bolt_2": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "bolt_3": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "eye": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "base_face": {
+          "pass_rate": 1.0,
+          "ok": true
+        }
+      },
+      "all_ok": true,
+      "mean_pass_rate": 1.0
+    },
+    "constraints": {
+      "envelope_ok": true,
+      "bbox": [
+        [
+          -24.998,
+          -12.005,
+          -0.005
+        ],
+        [
+          25.006,
+          12.003,
+          44.015
+        ]
+      ],
+      "keepouts_ok": true,
+      "keepout_intrusion_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_ok": true,
+      "mass_g": 13.242,
+      "mass_cap_g": 13.9
+    },
+    "gates": {
+      "interfaces_ok": true,
+      "envelope_ok": true,
+      "keepouts_ok": true,
+      "mass_ok": true
+    },
+    "score": 0.9981,
+    "fea": {
+      "service": {
+        "safety_factor": 2.28,
+        "strong_safety_factor": 2.273,
+        "weak_safety_factor": 1.02,
+        "ratio_to_strong": 1.0,
+        "hot_spot_stress_mpa": 17.54,
+        "hidden": false,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_a+": {
+        "safety_factor": 2.236,
+        "strong_safety_factor": 2.223,
+        "weak_safety_factor": 0.991,
+        "ratio_to_strong": 1.0,
+        "hot_spot_stress_mpa": 17.89,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_a-": {
+        "safety_factor": 2.451,
+        "strong_safety_factor": 2.438,
+        "weak_safety_factor": 1.106,
+        "ratio_to_strong": 1.0,
+        "hot_spot_stress_mpa": 16.32,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_b+": {
+        "safety_factor": 1.431,
+        "strong_safety_factor": 1.415,
+        "weak_safety_factor": 0.625,
+        "ratio_to_strong": 1.0,
+        "hot_spot_stress_mpa": 27.96,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_b-": {
+        "safety_factor": 4.816,
+        "strong_safety_factor": 4.861,
+        "weak_safety_factor": 2.42,
+        "ratio_to_strong": 0.9907,
+        "hot_spot_stress_mpa": 8.31,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      }
+    },
+    "survives_all_loads": true,
+    "efficiency_vs_strong": 1.0113
+  },
+  "load_inference": {
+    "provided": true,
+    "score": 1.0,
+    "supports": {
+      "score": 1.0,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    "contact": {
+      "score": 1.0,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    "load_location": {
+      "score": 1.0,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    "direction": {
+      "score": 1.0,
+      "angle_deg": 0.01
+    },
+    "magnitude": {
+      "score": 1.0,
+      "ratio_to_true": 1.0
+    },
+    "fracture_consistency": {
+      "score": 1.0,
+      "predicted_vs_actual_break_mm": 0.0,
+      "crack_plane_angle_deg": 14.7,
+      "weak_part_safety_factor_under_inferred_load": 1.016,
+      "fea_error": ""
+    }
+  },
+  "diagnosis": {
+    "provided": false
+  },
+  "mendscore": 0.9977,
+  "summary": {
+    "mendscore": 0.9977,
+    "restore": 0.9996,
+    "reinforce": 0.9981,
+    "load_inference": 1.0
+  }
+}

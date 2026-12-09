@@ -1,0 +1,400 @@
+{
+  "part_id": "phys_flange",
+  "weak_step": "PART3_FLANGE_WEAK.step",
+  "strong_step": "PART3_FLANGE_STRONG.step",
+  "context_minimal": "A 3D-printed (PLA) part. It broke in service. Nothing is recorded about how it was mounted or what loaded it.",
+  "context": "A 3D-printed (PLA) flanged hub. The flange is bolted flat to a plate through its five holes; a long keyed 20 mm shaft sits in the bore and is pushed sideways near its free end, levering the hub over. The hub broke.",
+  "load_description": "A shaft in the bore used as a lever: pushed sideways (+X) near its free end, it bears on the far end of the bore (+X) and the near end (-X). Flange bolted down, face bearing on the plate.",
+  "load_case": {
+    "name": "lever",
+    "fixed": [
+      {
+        "kind": "cylinder",
+        "center": [
+          -24.5,
+          2.5,
+          0.0
+        ],
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "radius": 2.75,
+        "half_length": 3.0
+      },
+      {
+        "kind": "cylinder",
+        "center": [
+          -7.571,
+          2.5,
+          -23.301
+        ],
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "radius": 2.75,
+        "half_length": 3.0
+      },
+      {
+        "kind": "cylinder",
+        "center": [
+          -7.571,
+          2.5,
+          23.301
+        ],
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "radius": 2.75,
+        "half_length": 3.0
+      },
+      {
+        "kind": "cylinder",
+        "center": [
+          19.821,
+          2.5,
+          -14.401
+        ],
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "radius": 2.75,
+        "half_length": 3.0
+      },
+      {
+        "kind": "cylinder",
+        "center": [
+          19.821,
+          2.5,
+          14.401
+        ],
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "radius": 2.75,
+        "half_length": 3.0
+      }
+    ],
+    "rollers": [
+      [
+        {
+          "kind": "box",
+          "lo": [
+            -31,
+            -0.3,
+            -31
+          ],
+          "hi": [
+            31,
+            0.3,
+            31
+          ]
+        },
+        1
+      ]
+    ],
+    "lever": {
+      "axis_origin": [
+        0,
+        0,
+        0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "direction": [
+        1,
+        0,
+        0
+      ],
+      "height_mm": 200.0,
+      "force_N": 440.0,
+      "far_zone": {
+        "kind": "cylinder",
+        "center": [
+          0,
+          34.75,
+          0
+        ],
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "radius": 10.0,
+        "half_length": 4.75
+      },
+      "near_zone": {
+        "kind": "cylinder",
+        "center": [
+          0,
+          3.25,
+          0
+        ],
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "radius": 10.0,
+        "half_length": 2.75
+      },
+      "note": "A rigid shaft in the bore, pushed sideways (+X) at height_mm above the mounting face. Replace height_mm with your lever's height and force_N with the hand force you measured when it broke."
+    }
+  },
+  "hidden_tilt_deg": 15,
+  "interfaces": [
+    {
+      "name": "bore",
+      "kind": "hole",
+      "center": [
+        0,
+        20,
+        0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "radius": 10.0
+    },
+    {
+      "name": "bolt_0",
+      "kind": "hole",
+      "center": [
+        -24.5,
+        2.5,
+        0.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "radius": 2.75
+    },
+    {
+      "name": "bolt_1",
+      "kind": "hole",
+      "center": [
+        -7.571,
+        2.5,
+        -23.301
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "radius": 2.75
+    },
+    {
+      "name": "bolt_2",
+      "kind": "hole",
+      "center": [
+        -7.571,
+        2.5,
+        23.301
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "radius": 2.75
+    },
+    {
+      "name": "bolt_3",
+      "kind": "hole",
+      "center": [
+        19.821,
+        2.5,
+        -14.401
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "radius": 2.75
+    },
+    {
+      "name": "bolt_4",
+      "kind": "hole",
+      "center": [
+        19.821,
+        2.5,
+        14.401
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "radius": 2.75
+    },
+    {
+      "name": "keyway_floor",
+      "kind": "plane",
+      "point": [
+        -12,
+        20,
+        0
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "keyway_side_a",
+      "kind": "plane",
+      "point": [
+        -11,
+        20,
+        2
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "keyway_side_b",
+      "kind": "plane",
+      "point": [
+        -11,
+        20,
+        -2
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "mounting_face",
+      "kind": "plane",
+      "point": [
+        0,
+        0,
+        0
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ]
+    }
+  ],
+  "envelope": {
+    "lo": [
+      -30,
+      0,
+      -30
+    ],
+    "hi": [
+      30,
+      40,
+      30
+    ]
+  },
+  "keepouts": [
+    {
+      "kind": "cylinder",
+      "center": [
+        -24.5,
+        22.525,
+        0.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "radius": 5.0,
+      "half_length": 17.475
+    },
+    {
+      "kind": "cylinder",
+      "center": [
+        -7.571,
+        22.525,
+        -23.301
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "radius": 5.0,
+      "half_length": 17.475
+    },
+    {
+      "kind": "cylinder",
+      "center": [
+        -7.571,
+        22.525,
+        23.301
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "radius": 5.0,
+      "half_length": 17.475
+    },
+    {
+      "kind": "cylinder",
+      "center": [
+        19.821,
+        22.525,
+        -14.401
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "radius": 5.0,
+      "half_length": 17.475
+    },
+    {
+      "kind": "cylinder",
+      "center": [
+        19.821,
+        22.525,
+        14.401
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "radius": 5.0,
+      "half_length": 17.475
+    }
+  ],
+  "mass_cap_factor": 1.1,
+  "constraints_text": "- Keep the large bore and its keyway, all five small holes and the flat face they pass through exactly as they are.\n- Stay inside the original's bounding box.\n- Leave a clear column above each small hole: nothing within 5 mm of its axis on the far side of the flange (bolt heads and tools).",
+  "fea": {
+    "mesh_size": 1.6,
+    "exclusion": 2.5
+  }
+}

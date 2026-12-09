@@ -1,0 +1,118 @@
+{
+  "load_cases": [
+    {
+      "name": "service",
+      "fixed": [
+        {
+          "kind": "cylinder",
+          "center": [
+            -14,
+            30,
+            2
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 2.75,
+          "half_length": 2.2
+        },
+        {
+          "kind": "cylinder",
+          "center": [
+            14,
+            30,
+            2
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 2.75,
+          "half_length": 2.2
+        }
+      ],
+      "load": [
+        {
+          "kind": "cylinder",
+          "center": [
+            -15.5,
+            1.75,
+            46.5
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "radius": 1.7,
+          "half_length": 1.9
+        },
+        {
+          "kind": "cylinder",
+          "center": [
+            15.5,
+            1.75,
+            46.5
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "radius": 1.7,
+          "half_length": 1.9
+        }
+      ],
+      "force": [
+        0,
+        -115,
+        0
+      ],
+      "rollers": [
+        [
+          {
+            "kind": "box",
+            "lo": [
+              -25.1,
+              -0.1,
+              -0.1
+            ],
+            "hi": [
+              25.1,
+              40.1,
+              0.1
+            ]
+          },
+          2
+        ]
+      ],
+      "extra_loads": [
+        {
+          "load": [
+            {
+              "kind": "box",
+              "lo": [
+                -21,
+                -0.04,
+                10.1
+              ],
+              "hi": [
+                21,
+                0.04,
+                17.5
+              ]
+            }
+          ],
+          "force": [
+            0,
+            115,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

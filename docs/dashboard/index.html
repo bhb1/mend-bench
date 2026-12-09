@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mend-Bench agent comparison</title>
+<meta name="claude:search" content="A dashboard comparing AI agents on a benchmark of broken 3D-printed parts. A leaderboard shows each agent's average scores for rebuilding the part, inferring its loads and reinforcing it. For each of thirteen parts, interactive 3D views show the original, the pieces it broke into, the point-cloud scans the agents were given, the reference strong design and every agent's reinforced part with its inferred loads, followed by per-agent scores and notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm inspection sheet from an engineering lab; facts first, no decoration.
+   IDEA: a failure-analysis report with a results sheet on top: who repaired what, how well.
+   PICTURE: live 3D viewports: original and pieces, scans as received, then the reference beside each agent's repair.
+   COLOUR and TYPE: white, ink #121212, red #e3120b for the true load, slate reference; one colour per agent. Source Serif 4 titles, Inter text.
+   LAYOUT: headline, leaderboard, part picker, three numbered sections, then per-agent scores and notes. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#5b6670,#9fb0ba);--panel:light-dark(#e3ecf0,#18252c);--rule:light-dark(#c9d5db,#2a3a43);--red:#e3120b;--slate:light-dark(#2e6f8e,#6fb0cf);--grey:light-dark(#8c949b,#a7b0b6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.4vw,48px) max(5vw,16px);max-width:1340px;margin:0 auto}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:13px;padding:3px 10px;margin-bottom:14px}
+h1{font:600 clamp(28px,3.6vw,44px)/1.08 "Source Serif 4",Georgia,serif;margin:0 0 12px;text-wrap:balance;max-width:30ch}
+.lede{color:var(--mute);max-width:74ch;margin:0}
+h2{font:600 22px/1.2 "Source Serif 4",Georgia,serif;margin:0 0 10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:7px 12px 7px 0;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-weight:600;font-size:13px;color:var(--mute)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.sub{padding-left:16px;color:var(--mute);font-size:14px}
+.key{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:0;background:var(--k)}
+.lb{margin-top:24px}
+.lb td .bar{height:6px;background:var(--rule);margin-top:4px;min-width:60px}.lb td .bar i{display:block;height:100%;background:var(--k)}
+.picker{margin:26px 0 8px;display:grid;gap:10px}
+.picker .grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.picker .gl{font-size:13px;color:var(--mute);width:9.5em;flex:none}
+.picker button,.tg{font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.picker button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,.tg:focus-within{outline:3px solid var(--slate);outline-offset:2px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:28px 0 10px}
+.sec p{margin:0;color:var(--mute);font-size:14px;max-width:72ch}
+.row{display:grid;gap:12px}
+.view{background:var(--panel);border-top:4px solid var(--c)}
+.view header{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 12px 0;font-size:14px}
+.view header b{font-weight:600}.view header span{color:var(--mute);white-space:nowrap}
+.cv{position:relative;height:clamp(240px,28vw,400px);touch-action:none}
+.cv canvas{position:absolute;inset:0;width:100%!important;height:100%!important;cursor:grab}
+.empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;text-align:center;padding:20px}
+.toggles{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tg input{width:18px;height:18px;accent-color:var(--ink)}
+.sw{width:22px;height:4px;background:var(--k)}.sw.dot{width:10px;height:10px;border-radius:50%}
+.hint{font-size:13px;color:var(--mute);margin:8px 0 0}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(16px,3vw,32px);margin-top:20px}
+.notes article{border-top:4px solid var(--k);padding-top:10px}
+.notes h3{font:600 17px/1.3 Inter,sans-serif;margin:0 0 6px}
+.notes p{margin:0 0 9px;font-size:15px;max-width:62ch}.notes .q{color:var(--mute);font-size:14px;border-left:3px solid var(--rule);padding-left:10px}
+.flag{border-left:4px solid var(--red);padding:8px 12px;background:var(--panel)}
+@media(max-width:860px){.row{grid-template-columns:minmax(0,1fr)!important}.cv{height:290px}.picker .gl{width:100%}}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+<section class="band">
+  <span class="tab">Mend-Bench · agent comparison</span>
+  <h1 id="headline">Three agents, thirteen broken parts</h1>
+  <p class="lede">Each agent got only point-cloud scans of a broken 3D-printed part. It had to rebuild the part as CAD, work out how it was held and loaded, and design a stronger replacement within tight limits. All agents ran in the same harness with the same tools, time and budget.</p>
+  <div class="lb scroll"><table id="leader"></table></div>
+  <p class="hint" id="lbnote"></p>
+
+  <div class="picker" id="picker"><div class="grp"><span class="gl">Loading parts…</span></div></div>
+
+  <div class="sec"><h2>1 · The original part, and how it broke</h2><p>The pieces are pulled apart a little at the crack. All part views below turn together.</p></div>
+  <div class="row" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <div class="view" style="--c:var(--grey)"><header><b>Original (weak) part</b><span id="m-weak"></span></header><div class="cv" id="cv-weak"></div></div>
+    <div class="view" style="--c:var(--red)"><header><b>Broken pieces</b><span id="m-pieces"></span></header><div class="cv" id="cv-pieces"></div></div>
+  </div>
+
+  <div class="sec"><h2>2 · The scans the agents receive</h2><p id="scanline">One point cloud per piece, each in its own arbitrary pose.</p></div>
+  <div class="row" id="scanrow"></div>
+
+  <div class="sec"><h2>3 · The repairs</h2><p>The reference strong design next to each agent's reinforced part, all in the original's frame.</p></div>
+  <div class="row" id="repairrow"></div>
+  <div class="toggles" id="toggles">
+    <label class="tg"><input type="checkbox" id="o-true" checked><span class="sw" style="--k:#e3120b"></span>True load</label>
+    <label class="tg"><input type="checkbox" id="o-agent" checked><span class="sw" style="--k:var(--ink)"></span>Agent's inferred load</label>
+    <label class="tg"><input type="checkbox" id="o-fix"><span class="sw dot" style="--k:var(--ink)"></span>Supports</label>
+    <label class="tg"><input type="checkbox" id="o-crack" checked><span class="sw dot" style="--k:#e3120b"></span>Crack origin</label>
+    <button class="tg" id="reset">Reset view</button>
+  </div>
+  <p class="hint">Arrows point along each force and end where it acts; their length is fixed, so read magnitudes in the table. Each agent's arrows are in its own colour.</p>
+</section>
+<section class="band" style="border-top:1px solid var(--rule)">
+  <h2 id="t-title">Scores</h2>
+  <div class="scroll"><table id="scores"></table></div>
+  <div class="notes" id="notes"></div>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const ACOL = {"gpt62astra-codex":"#2a6fb0", fable:"#c8742a", gpt:"#2f8f6b", gemini:"#7a5cc4"};
+const acol = a => ACOL[Object.keys(ACOL).find(k => a.startsWith(k))] || "#8a8a8a";
+const PIECE = [0x9aa1a7, 0xc9a27a, 0x8fa7b8, 0xb5a3c9], FRAG = [0x2e6f8e, 0xc8742a, 0x6a8f3a, 0x8a5fb0];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer;
+let IDX = null, P = null, A = {}, cur = null, AG = [];
+const pcache = {}, acache = {};
+const camera = new THREE.PerspectiveCamera(32, 1, 0.5, 5000);
+let views = {}, SV = [], BOX = null, SIZE = 1;
+
+function renderer(el){ const r = new THREE.WebGLRenderer({antialias:true, alpha:true}); r.setPixelRatio(Math.min(devicePixelRatio, 2)); el.appendChild(r.domElement); return r; }
+function deq(m){ const q = new Uint16Array(b64(m.v)), a = new Float32Array(q.length); for (let i = 0; i < q.length; i++) a[i] = m.lo[i % 3] + q[i] / 65535 * m.scale; return a; }
+function geom(m){ const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(deq(m), 3)); g.setIndex(new THREE.BufferAttribute(new Uint32Array(b64(m.f)), 1)); g.computeVertexNormals(); return g; }
+function arrow(at, f, len, color){
+  const d = new THREE.Vector3(...f); if (!d.length()) return new THREE.Group(); d.normalize();
+  const e = new THREE.Vector3(...at), a = new THREE.ArrowHelper(d, e.clone().addScaledVector(d, -len), len, color, len * 0.24, len * 0.12);
+  a.traverse(o => { if (o.material){ o.material.depthTest = false; o.material.transparent = true; } }); a.renderOrder = 10; return a;
+}
+function dot(at, r, color){ const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), new THREE.MeshBasicMaterial({color, depthTest:false, transparent:true})); m.position.set(...at); m.renderOrder = 11; return m; }
+function makeView(el){
+  const r = renderer(el), scene = new THREE.Scene();
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 0.75)); const sun = new THREE.DirectionalLight(0xffffff, 0.75); scene.add(sun);
+  const ctl = new THREE.OrbitControls(camera, r.domElement); ctl.addEventListener("change", renderAll);
+  const v = {el, r, scene, sun, ctl, groups:{}}; new ResizeObserver(renderAll).observe(el); return v;
+}
+function renderAll(){
+  Object.values(views).forEach(v => { const w = v.el.clientWidth, h = v.el.clientHeight; if (!w || !h) return;
+    v.r.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); v.sun.position.copy(camera.position); v.r.render(v.scene, camera); });
+}
+function clearView(v){ if (v.mesh){ v.scene.remove(v.mesh); v.mesh.traverse(o => o.geometry && o.geometry.dispose()); v.mesh = null; } Object.values(v.groups).forEach(g => v.scene.remove(g)); v.groups = {}; v.el.querySelector(".empty")?.remove(); }
+
+// ------------------------------------------------------------------ leaderboard
+const mean = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : NaN;
+function leaderboard(){
+  const all = Object.keys(IDX.parts);
+  const common = all.filter(p => AG.every(a => IDX.agents[a].scores[p]));
+  const groups = [];
+  if (AG.length > 1 && common.length) groups.push(["common", `Head to head (${common.map(p => IDX.parts[p].label).join(", ")})`, common]);
+  groups.push(["harder", "Harder set", all.filter(p => IDX.parts[p].group === "harder")], ["printed", "Your printed parts", all.filter(p => IDX.parts[p].group === "printed")]);
+  let h = `<thead><tr><th>Agent</th><th>Parts</th><th class="n">Restore</th><th class="n">Reinforce</th><th class="n">Load inference</th><th class="n">Cost</th></tr></thead><tbody>`;
+  groups.forEach(([g, gname, pids], gi) => {
+    if (gi) h += `<tr><td colspan="6" style="border:0;padding:4px"></td></tr>`;
+    AG.forEach(a => {
+      const rows = pids.map(p => IDX.agents[a].scores[p]).filter(Boolean);
+      if (!rows.length) return;
+      const cell = k => { const m = mean(rows.map(r => +r[k] || 0)); return `<td class="n">${m.toFixed(2)}<div class="bar" style="--k:${acol(a)}"><i style="width:${Math.round(m * 100)}%"></i></div></td>`; };
+      h += `<tr><td><span class="key" style="--k:${acol(a)}"></span>${esc(IDX.agents[a].label)}</td><td>${gname} · ${rows.length}/${pids.length}</td>${cell("restore")}${cell("reinforce")}${cell("loads")}<td class="n">${a.startsWith("fable") || a.endsWith("codex") ? "" : "≈ "}$${rows.reduce((s, r) => s + (+r.cost || 0), 0).toFixed(2)}</td></tr>`;
+    });
+  });
+  document.getElementById("leader").innerHTML = h + `</tbody>`;
+  document.getElementById("lbnote").textContent = "Averages over the parts each agent was run on; a run that ended without a part counts as 0. GPT-6.2 Astra and Gemini 4 Neon were run on fewer parts because of their cost. A second round on the lifting lug and shelf bracket hit the spend cap: Gemini finished both (neither with a reinforced part), and GPT was stopped before scoring. Their Claude Code costs (≈) are estimated from token counts. GPT-6.2 Astra (Codex) is the same model in its vendor’s harness, run on all 13 parts (five parts that hit OpenRouter rate limits were rerun one at a time). Reinforce is capped at matching the reference design, so it saturates for strong agents.";
+}
+
+// ------------------------------------------------------------------ scans
+function renderScan(v){ const w = v.el.clientWidth, h = v.el.clientHeight; if (!w || !h) return; v.r.setSize(w, h, false); v.cam.aspect = w / h; v.cam.updateProjectionMatrix(); v.r.render(v.scene, v.cam); }
+function showScans(p){
+  SV.forEach(v => { v.ctl.dispose(); v.r.dispose(); });
+  const row = document.getElementById("scanrow"), n = p.scans.length;
+  row.style.gridTemplateColumns = `repeat(${Math.min(n, 3)},minmax(0,1fr))`;
+  row.innerHTML = p.scan_info.map((f, i) => `<div class="view" style="--c:#${FRAG[i % 4].toString(16).padStart(6, "0")}"><header><b>${esc(f.file)}</b><span>${f.n.toLocaleString()} points · ${f.size.map(x => x.toFixed(0)).join(" × ")} mm</span></header><div class="cv" id="cv-scan${i}"></div></div>`).join("");
+  document.getElementById("scanline").textContent = `${n} point clouds, one per piece, each in its own arbitrary pose, framed on its own here (about 40% of the points, shaded by the scan's normals). Every agent got exactly these files.`;
+  const L = new THREE.Vector3(0.45, -0.55, 0.7).normalize();
+  SV = p.scans.map((s, i) => {
+    const v = {el:document.getElementById("cv-scan" + i), scene:new THREE.Scene(), cam:new THREE.PerspectiveCamera(32, 1, 0.5, 10000)};
+    v.r = renderer(v.el); v.ctl = new THREE.OrbitControls(v.cam, v.r.domElement); v.ctl.addEventListener("change", () => renderScan(v));
+    const a = deq(s), nb = new Int8Array(b64(s.nrm)), col = new Float32Array(a.length), base = new THREE.Color(FRAG[i % 4]);
+    for (let k = 0; k < s.n; k++){ const sh = 0.55 + 0.6 * Math.abs((nb[3*k] * L.x + nb[3*k+1] * L.y + nb[3*k+2] * L.z) / 127); col[3*k] = base.r * sh; col[3*k+1] = base.g * sh; col[3*k+2] = base.b * sh; }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(a, 3)); g.setAttribute("color", new THREE.BufferAttribute(col, 3)); g.computeBoundingBox();
+    const sz = g.boundingBox.getSize(new THREE.Vector3()).length(), c = g.boundingBox.getCenter(new THREE.Vector3());
+    v.scene.add(new THREE.Points(g, new THREE.PointsMaterial({size:sz * 0.014, vertexColors:true})));
+    v.cam.up.set(0, 0, 1); v.cam.near = sz * 0.01; v.cam.far = sz * 20;
+    v.cam.position.copy(c).add(new THREE.Vector3(0.9, -1.2, 0.7).normalize().multiplyScalar(sz * 1.9));
+    v.ctl.target.copy(c); v.ctl.update(); new ResizeObserver(() => renderScan(v)).observe(v.el); renderScan(v);
+    return v;
+  });
+}
+
+// ------------------------------------------------------------------ part + repair views
+function buildRepairRow(){
+  Object.keys(views).filter(k => k.startsWith("a:")).forEach(k => { views[k].ctl.dispose(); views[k].r.dispose(); delete views[k]; });
+  if (views.strong){ views.strong.ctl.dispose(); views.strong.r.dispose(); delete views.strong; }
+  const row = document.getElementById("repairrow"), n = 1 + AG.length;
+  row.style.gridTemplateColumns = `repeat(${n <= 2 ? n : 2},minmax(0,1fr))`;
+  row.innerHTML = `<div class="view" style="--c:var(--slate)"><header><b>Reference strong part</b><span id="m-strong"></span></header><div class="cv" id="cv-strong"></div></div>` +
+    AG.map(a => `<div class="view" style="--c:${acol(a)}"><header><b>${esc(IDX.agents[a].label)}</b><span id="m-${a}"></span></header><div class="cv" id="cv-${a}"></div></div>`).join("");
+  views.strong = makeView(document.getElementById("cv-strong"));
+  AG.forEach(a => views["a:" + a] = makeView(document.getElementById("cv-" + a)));
+}
+function showParts(p){
+  const box = new THREE.Box3(), add = (v, mesh) => { v.mesh = mesh; v.scene.add(mesh); };
+  Object.values(views).forEach(clearView);
+  add(views.weak, new THREE.Mesh(geom(p.meshes.weak), new THREE.MeshStandardMaterial({color:0x9aa1a7, roughness:0.62})));
+  const pg = new THREE.Group(); (p.pieces || []).forEach((m, i) => pg.add(new THREE.Mesh(geom(m), new THREE.MeshStandardMaterial({color:PIECE[i % 4], roughness:0.75})))); add(views.pieces, pg);
+  add(views.strong, new THREE.Mesh(geom(p.meshes.strong), new THREE.MeshStandardMaterial({color:0x4f8fae, roughness:0.62})));
+  [views.weak, views.strong].forEach(v => { v.mesh.geometry.computeBoundingBox(); box.union(v.mesh.geometry.boundingBox); });
+  AG.forEach(a => {
+    const v = views["a:" + a], d = A[a];
+    if (d && d.mesh) add(v, new THREE.Mesh(geom(d.mesh), new THREE.MeshStandardMaterial({color:new THREE.Color(acol(a)), roughness:0.62})));
+    else v.el.insertAdjacentHTML("beforeend", `<div class="empty">${d ? "No reinforced part could be shown." : "Not run on this part yet."}${d && d.scores.reason ? "<br>" + esc(d.scores.reason) : ""}</div>`);
+  });
+  const size = box.getSize(new THREE.Vector3()).length(), L = size * 0.42;
+  const overlay = (v, agentLoads, color) => {
+    const g = {true:new THREE.Group(), agent:new THREE.Group(), fix:new THREE.Group(), crack:new THREE.Group()};
+    p.true_loads.forEach(l => g.true.add(arrow(l.at, l.f, L, 0xe3120b)));
+    (agentLoads || []).forEach(l => g.agent.add(arrow(l.at, l.f, L * 0.85, color)));
+    p.fixed.forEach(c => g.fix.add(dot(c, size * 0.02, 0x121212)));
+    g.crack.add(dot(p.crack, size * 0.028, 0xe3120b));
+    v.groups = g; Object.values(g).forEach(x => v.scene.add(x));
+  };
+  overlay(views.weak, null); overlay(views.strong, null);
+  AG.forEach(a => overlay(views["a:" + a], A[a] && A[a].loads, new THREE.Color(acol(a)).getHex()));
+  BOX = box; SIZE = size;
+  document.getElementById("m-pieces").textContent = `${(p.pieces || []).length} pieces`;
+  document.getElementById("m-weak").textContent = `${p.mass.weak.toFixed(1)} g`;
+  document.getElementById("m-strong").textContent = `${p.mass.strong.toFixed(1)} g`;
+  AG.forEach(a => { const d = A[a], el = document.getElementById("m-" + a); if (el) el.textContent = d && d.mass != null ? `${(+d.mass).toFixed(1)} g of ${d.cap}${d.sf != null ? ` · SF ${d.sf.toFixed(2)}` : ""}` : ""; });
+  resetCam(); applyToggles();
+}
+function resetCam(){
+  if (!BOX || BOX.isEmpty()) return;
+  const c = BOX.getCenter(new THREE.Vector3()), s = SIZE, up = new THREE.Vector3(...P.up);
+  camera.up.copy(up);
+  const side = Math.abs(up.z) > 0.5 ? new THREE.Vector3(1.1, -1.4, 0) : new THREE.Vector3(1.1, 0, 1.4);
+  camera.position.copy(c).add(side.normalize().multiplyScalar(s * 1.5)).addScaledVector(up, s * 0.7);
+  camera.near = s * 0.02; camera.far = s * 20; camera.updateProjectionMatrix();
+  Object.values(views).forEach(v => { if (v.ctl){ v.ctl.target.copy(c); v.ctl.update(); } }); renderAll();
+}
+const on = id => document.getElementById(id).checked;
+function applyToggles(){
+  Object.entries(views).forEach(([k, v]) => { const g = v.groups; if (!g || !g.true) return;
+    g.true.visible = on("o-true") && k !== "pieces"; g.agent.visible = on("o-agent"); g.fix.visible = on("o-fix") && k !== "pieces"; g.crack.visible = on("o-crack") && k !== "pieces"; });
+  renderAll();
+}
+
+// ------------------------------------------------------------------ scores and notes
+const SUB = {supports:"Supports", contact:"Contact", load_location:"Load location", direction:"Direction", magnitude:"Magnitude", fracture_consistency:"Explains the crack"};
+const N = f => `${Math.hypot(...f).toFixed(Math.hypot(...f) >= 10 ? 0 : 1)} N`;
+function table(p){
+  document.getElementById("t-title").textContent = `Scores · ${p.label}`;
+  const head = `<thead><tr><th>Stage</th>${AG.map(a => `<th class="n"><span class="key" style="--k:${acol(a)}"></span>${esc(IDX.agents[a].label)}</th>`).join("")}</tr></thead>`;
+  const v = (a, f) => { const d = A[a]; return d ? f(d) : "–"; };
+  const num = x => x == null ? "–" : (+x).toFixed(2);
+  const rows = [
+    ["Restore (shape and mating faces)", a => v(a, d => num(d.scores.restore))],
+    ["Reinforce", a => v(a, d => num(d.scores.reinforce) + (d.scores.reinforce === 0 && d.scores.reason ? " ⚠" : ""))],
+    ["Load inference", a => v(a, d => num(d.scores.loads))],
+    ...Object.entries(SUB).map(([k, n]) => [n, a => v(a, d => num(d.scores.sub[k])), true]),
+    ["Worst-case safety factor (reference)", a => v(a, d => d.sf == null ? "–" : `${d.sf.toFixed(2)} (${d.sf_ref.toFixed(2)})`)],
+    ["Loads (true: " + p.true_loads.map(l => N(l.f)).join(" + ") + ")", a => v(a, d => d.loads.length ? d.loads.map(l => N(l.f)).join(" + ") : "none")],
+    ["Cost", a => v(a, d => `${a.startsWith("fable") || a.endsWith("codex") ? "" : "≈ "}$${(+d.cost).toFixed(2)}`)],
+  ];
+  document.getElementById("scores").innerHTML = head + `<tbody>` + rows.map(([n, f, sub]) => `<tr><td class="${sub ? "sub" : ""}">${esc(n)}</td>${AG.map(a => `<td class="n">${f(a)}</td>`).join("")}</tr>`).join("") + `</tbody>`;
+  document.getElementById("notes").innerHTML = AG.map(a => {
+    const d = A[a]; if (!d) return "";
+    const body = d.note || d.auto.map(t => `<p>${esc(t)}</p>`).join("");
+    const q = d.diagnosis ? `<p class="q">Its own diagnosis: “${esc(d.diagnosis.length > 420 ? d.diagnosis.slice(0, 420) + "…" : d.diagnosis)}”</p>` : "";
+    return `<article style="--k:${acol(a)}"><h3>${esc(IDX.agents[a].label)}</h3>${body}${q}</article>`;
+  }).join("");
+}
+
+async function show(pid){
+  if (!IDX.parts[pid]) pid = Object.keys(IDX.parts).find(k => IDX.parts[k].group === "harder") || Object.keys(IDX.parts)[0];
+  cur = pid;
+  document.querySelectorAll("#picker button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === pid));
+  if (location.hash.slice(1) !== pid) history.replaceState(null, "", "#" + pid);
+  const p = pcache[pid] || (pcache[pid] = await fetch(`data/parts/${pid}.json`).then(r => r.json()));
+  const ad = {};
+  await Promise.all(AG.map(async a => {
+    const key = a + "/" + pid;
+    if (!(key in acache)) acache[key] = IDX.agents[a].scores[pid] ? await fetch(`data/agents/${a}/${pid}.json`).then(r => r.json()).catch(() => null) : null;
+    ad[a] = acache[key];
+  }));
+  if (cur !== pid) return;
+  P = p; A = ad; showScans(p); showParts(p); table(p);
+}
+function picker(){
+  const groups = {harder:"Harder set", printed:"Your printed parts"};
+  document.getElementById("picker").innerHTML = Object.entries(groups).map(([g, name]) => {
+    const ids = Object.keys(IDX.parts).filter(k => IDX.parts[k].group === g);
+    return ids.length ? `<div class="grp" role="group" aria-label="${name}"><span class="gl">${name}</span>` + ids.map(k => `<button data-p="${esc(k)}" aria-pressed="false">${esc(IDX.parts[k].label)}</button>`).join("") + `</div>` : "";
+  }).join("");
+  document.querySelectorAll("#picker button").forEach(b => b.addEventListener("click", () => show(b.dataset.p)));
+}
+views.weak = makeView(document.getElementById("cv-weak"));
+views.pieces = makeView(document.getElementById("cv-pieces"));
+["o-true", "o-agent", "o-fix", "o-crack"].forEach(id => document.getElementById(id).addEventListener("change", applyToggles));
+document.getElementById("reset").addEventListener("click", resetCam);
+addEventListener("hashchange", () => { const h = location.hash.slice(1); if (h && h !== cur && IDX.parts[h]) show(h); });
+fetch("index.json").then(r => r.json()).then(d => {
+  IDX = d; AG = d.agent_order;
+  document.getElementById("headline").textContent = `${AG.length === 1 ? "One agent" : AG.length + " agents"}, ${Object.keys(d.parts).length} broken parts`;
+  leaderboard(); picker(); buildRepairRow(); show(location.hash.slice(1));
+}).catch(() => { document.getElementById("picker").innerHTML = `<div class="grp"><span class="gl">Couldn't load the results.</span></div>`; });
+}
+</script>
+</body>
+</html>

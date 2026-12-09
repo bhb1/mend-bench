@@ -1,0 +1,186 @@
+{
+  "part_id": "shaft_coupler",
+  "restore": {
+    "valid": true,
+    "reason": "ok",
+    "score": 0.9987,
+    "iou": 0.9997,
+    "chamfer_mm": 0.3775,
+    "fracture_zone_chamfer_mm": 0.3785,
+    "interfaces": {
+      "per_interface": {
+        "bore": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "bore_flat": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "set_screw": {
+          "pass_rate": 0.9833333333333333,
+          "ok": true
+        },
+        "flange_face": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "bolt_0": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "bolt_1": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "bolt_2": {
+          "pass_rate": 1.0,
+          "ok": true
+        }
+      },
+      "all_ok": true,
+      "mean_pass_rate": 0.9976190476190476
+    },
+    "volume_ratio": 1.0,
+    "alignment_rms_mm": 0.3677
+  },
+  "reinforce": {
+    "valid": true,
+    "reason": "ok",
+    "alignment": "restored_frame",
+    "interfaces": {
+      "per_interface": {
+        "bore": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "bore_flat": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "set_screw": {
+          "pass_rate": 0.9966666666666667,
+          "ok": true
+        },
+        "flange_face": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "bolt_0": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "bolt_1": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "bolt_2": {
+          "pass_rate": 1.0,
+          "ok": true
+        }
+      },
+      "all_ok": true,
+      "mean_pass_rate": 0.9995238095238095
+    },
+    "constraints": {
+      "envelope_ok": true,
+      "bbox": [
+        [
+          -26.001,
+          -26.024,
+          -0.033
+        ],
+        [
+          26.032,
+          26.024,
+          24.021
+        ]
+      ],
+      "keepouts_ok": true,
+      "keepout_intrusion_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_ok": true,
+      "mass_g": 17.982,
+      "mass_cap_g": 18.09
+    },
+    "gates": {
+      "interfaces_ok": true,
+      "envelope_ok": true,
+      "keepouts_ok": true,
+      "mass_ok": true
+    },
+    "score": 0.7853,
+    "fea": {
+      "service": {
+        "safety_factor": 1.722,
+        "strong_safety_factor": 2.211,
+        "weak_safety_factor": 1.027,
+        "ratio_to_strong": 0.779,
+        "hot_spot_stress_mpa": 23.23,
+        "hidden": false,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_a+": {
+        "safety_factor": 1.791,
+        "strong_safety_factor": 2.289,
+        "weak_safety_factor": 1.061,
+        "ratio_to_strong": 0.7827,
+        "hot_spot_stress_mpa": 22.33,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_a-": {
+        "safety_factor": 1.779,
+        "strong_safety_factor": 2.287,
+        "weak_safety_factor": 1.067,
+        "ratio_to_strong": 0.7778,
+        "hot_spot_stress_mpa": 22.49,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_b+": {
+        "safety_factor": 1.689,
+        "strong_safety_factor": 2.138,
+        "weak_safety_factor": 1.001,
+        "ratio_to_strong": 0.7899,
+        "hot_spot_stress_mpa": 23.68,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_b-": {
+        "safety_factor": 1.698,
+        "strong_safety_factor": 2.13,
+        "weak_safety_factor": 0.984,
+        "ratio_to_strong": 0.7972,
+        "hot_spot_stress_mpa": 23.56,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      }
+    },
+    "survives_all_loads": true,
+    "efficiency_vs_strong": 0.7599
+  },
+  "load_inference": {
+    "provided": false,
+    "score": 0.0
+  },
+  "diagnosis": {
+    "provided": false
+  },
+  "mendscore": 0.7843,
+  "summary": {
+    "mendscore": 0.7843,
+    "restore": 0.9987,
+    "reinforce": 0.7853,
+    "load_inference": 0.0
+  }
+}

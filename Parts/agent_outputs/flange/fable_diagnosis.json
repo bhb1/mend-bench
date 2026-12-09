@@ -1,0 +1,8 @@
+{
+ "failure_location": [
+  -14.7496,
+  8.4906,
+  -1.6106
+ ],
+ "cause": "Bending overload of the hub: a transverse force from the shaft near the free end of the bore (acting in -x, away from the keyway side) bent the hub like a cantilever against the bolted flange, which was seated on its mounting face. Peak tensile stress occurred in the hub-to-flange fillet on the keyway side (+x); a brittle crack started there and ran along an inclined plane (normal ~[-0.25,-0.06,0.97]) through the hub root and across the 5 mm flange."
+}

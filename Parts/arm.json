@@ -1,0 +1,316 @@
+{
+  "part_id": "phys_arm",
+  "weak_step": "PART4_ARM_WEAK.step",
+  "strong_step": "PART4_ARM_STRONG.step",
+  "context_minimal": "A 3D-printed (PLA) part. It broke in service. Nothing is recorded about how it was mounted or what loaded it.",
+  "context": "A 3D-printed (PLA) crank arm. The small round hub is bolted to a shaft through its four holes; the larger pad at the other end carries a part through its four holes and is pushed sideways in the plane of the arm. The arm broke.",
+  "load_description": "Hub bolted to the shaft; the pad is pushed sideways, in the plane of the arm and perpendicular to its length.",
+  "load_case": {
+    "name": "crank",
+    "fixed": [
+      {
+        "kind": "cylinder",
+        "center": [
+          -5,
+          2.5,
+          -5
+        ],
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "radius": 1.75,
+        "half_length": 3.0
+      },
+      {
+        "kind": "cylinder",
+        "center": [
+          -5,
+          2.5,
+          5
+        ],
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "radius": 1.75,
+        "half_length": 3.0
+      },
+      {
+        "kind": "cylinder",
+        "center": [
+          5,
+          2.5,
+          -5
+        ],
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "radius": 1.75,
+        "half_length": 3.0
+      },
+      {
+        "kind": "cylinder",
+        "center": [
+          5,
+          2.5,
+          5
+        ],
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "radius": 1.75,
+        "half_length": 3.0
+      }
+    ],
+    "load": [
+      {
+        "kind": "cylinder",
+        "center": [
+          42.5,
+          2.5,
+          -7.5
+        ],
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "radius": 1.75,
+        "half_length": 3.0
+      },
+      {
+        "kind": "cylinder",
+        "center": [
+          42.5,
+          2.5,
+          7.5
+        ],
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "radius": 1.75,
+        "half_length": 3.0
+      },
+      {
+        "kind": "cylinder",
+        "center": [
+          57.5,
+          2.5,
+          -7.5
+        ],
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "radius": 1.75,
+        "half_length": 3.0
+      },
+      {
+        "kind": "cylinder",
+        "center": [
+          57.5,
+          2.5,
+          7.5
+        ],
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "radius": 1.75,
+        "half_length": 3.0
+      }
+    ],
+    "force": [
+      0.0,
+      0.0,
+      -190.0
+    ],
+    "force_note": "FEA estimate of the weak part's breaking load; replace with the force you measured when it broke."
+  },
+  "hidden_tilt_deg": 15,
+  "interfaces": [
+    {
+      "name": "hub_hole_0",
+      "kind": "hole",
+      "center": [
+        -5,
+        2.5,
+        -5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "radius": 1.75
+    },
+    {
+      "name": "hub_hole_1",
+      "kind": "hole",
+      "center": [
+        -5,
+        2.5,
+        5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "radius": 1.75
+    },
+    {
+      "name": "hub_hole_2",
+      "kind": "hole",
+      "center": [
+        5,
+        2.5,
+        -5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "radius": 1.75
+    },
+    {
+      "name": "hub_hole_3",
+      "kind": "hole",
+      "center": [
+        5,
+        2.5,
+        5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "radius": 1.75
+    },
+    {
+      "name": "pad_hole_0",
+      "kind": "hole",
+      "center": [
+        42.5,
+        2.5,
+        -7.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "radius": 1.75
+    },
+    {
+      "name": "pad_hole_1",
+      "kind": "hole",
+      "center": [
+        42.5,
+        2.5,
+        7.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "radius": 1.75
+    },
+    {
+      "name": "pad_hole_2",
+      "kind": "hole",
+      "center": [
+        57.5,
+        2.5,
+        -7.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "radius": 1.75
+    },
+    {
+      "name": "pad_hole_3",
+      "kind": "hole",
+      "center": [
+        57.5,
+        2.5,
+        7.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "radius": 1.75
+    },
+    {
+      "name": "face_a",
+      "kind": "plane",
+      "point": [
+        0,
+        0,
+        0
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "face_b",
+      "kind": "plane",
+      "point": [
+        0,
+        5,
+        0
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ]
+    }
+  ],
+  "envelope": {
+    "lo": [
+      -11.25,
+      0,
+      -15
+    ],
+    "hi": [
+      65,
+      5,
+      15
+    ]
+  },
+  "keepouts": [],
+  "mass_cap_factor": 1.1,
+  "constraints_text": "- Keep all eight small holes exactly as they are, and keep both large flat faces flat and in place (the part stays 5 mm thick).\n- Stay inside the original's bounding box.",
+  "crack_normal_hint": [
+    1,
+    0,
+    0
+  ],
+  "fea": {
+    "mesh_size": 1.0,
+    "exclusion": 2.0
+  }
+}

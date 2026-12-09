@@ -1,0 +1,205 @@
+{
+  "part_id": "motor_mount",
+  "restore": {
+    "valid": true,
+    "reason": "ok",
+    "score": 0.9998,
+    "iou": 0.9995,
+    "chamfer_mm": 0.4599,
+    "fracture_zone_chamfer_mm": 0.4641,
+    "interfaces": {
+      "per_interface": {
+        "motor_screw_0": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "motor_screw_1": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "motor_screw_2": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "motor_screw_3": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "pilot_bore": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "motor_face": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "base_bolt_a": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "base_bolt_b": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "base_face": {
+          "pass_rate": 1.0,
+          "ok": true
+        }
+      },
+      "all_ok": true,
+      "mean_pass_rate": 1.0
+    },
+    "volume_ratio": 1.0,
+    "alignment_rms_mm": 0.4475
+  },
+  "reinforce": {
+    "valid": true,
+    "reason": "ok",
+    "alignment": "restored_frame",
+    "interfaces": {
+      "per_interface": {
+        "motor_screw_0": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "motor_screw_1": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "motor_screw_2": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "motor_screw_3": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "pilot_bore": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "motor_face": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "base_bolt_a": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "base_bolt_b": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "base_face": {
+          "pass_rate": 1.0,
+          "ok": true
+        }
+      },
+      "all_ok": true,
+      "mean_pass_rate": 1.0
+    },
+    "constraints": {
+      "envelope_ok": true,
+      "bbox": [
+        [
+          -0.015,
+          -25.002,
+          -0.004
+        ],
+        [
+          40.0,
+          25.003,
+          52.002
+        ]
+      ],
+      "keepouts_ok": true,
+      "keepout_intrusion_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_ok": true,
+      "mass_g": 18.232,
+      "mass_cap_g": 28.59
+    },
+    "gates": {
+      "interfaces_ok": true,
+      "envelope_ok": true,
+      "keepouts_ok": true,
+      "mass_ok": true
+    },
+    "score": 0.2225,
+    "fea": {
+      "service": {
+        "safety_factor": 1.03,
+        "strong_safety_factor": 4.617,
+        "weak_safety_factor": 1.028,
+        "ratio_to_strong": 0.2232,
+        "hot_spot_stress_mpa": 38.82,
+        "hidden": false,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_a+": {
+        "safety_factor": 1.117,
+        "strong_safety_factor": 5.089,
+        "weak_safety_factor": 1.115,
+        "ratio_to_strong": 0.2196,
+        "hot_spot_stress_mpa": 35.8,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_a-": {
+        "safety_factor": 1.012,
+        "strong_safety_factor": 4.513,
+        "weak_safety_factor": 1.009,
+        "ratio_to_strong": 0.2243,
+        "hot_spot_stress_mpa": 39.51,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_b+": {
+        "safety_factor": 1.03,
+        "strong_safety_factor": 4.622,
+        "weak_safety_factor": 1.027,
+        "ratio_to_strong": 0.2228,
+        "hot_spot_stress_mpa": 38.85,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_b-": {
+        "safety_factor": 1.031,
+        "strong_safety_factor": 4.634,
+        "weak_safety_factor": 1.03,
+        "ratio_to_strong": 0.2226,
+        "hot_spot_stress_mpa": 38.78,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      }
+    },
+    "survives_all_loads": true,
+    "efficiency_vs_strong": 0.3349
+  },
+  "load_inference": {
+    "provided": false,
+    "score": 0.0
+  },
+  "diagnosis": {
+    "provided": false
+  },
+  "mendscore": 0.2225,
+  "summary": {
+    "mendscore": 0.2225,
+    "restore": 0.9998,
+    "reinforce": 0.2225,
+    "load_inference": 0.0
+  }
+}

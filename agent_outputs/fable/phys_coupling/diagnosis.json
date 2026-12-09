@@ -1,0 +1,1 @@
+{"failure_location": [-25.8, 0.0, -39.6], "cause": "Bending overload at the root of the clamped socket: a transverse in-plane force on the free tube (closing the elbow) puts the outer (extrados) wall at the socket/bend junction in tension; the thin 5 mm PLA wall cracked there and the crack ran straight across the tube, perpendicular to the clamped socket axis."}

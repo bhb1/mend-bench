@@ -1,0 +1,201 @@
+{
+  "part_id": "pipe_saddle",
+  "restore": {
+    "valid": true,
+    "reason": "ok",
+    "score": 0.9991,
+    "iou": 0.9983,
+    "chamfer_mm": 0.2607,
+    "fracture_zone_chamfer_mm": 0.2592,
+    "interfaces": {
+      "per_interface": {
+        "pipe_seat": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "screw_left": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "screw_right": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "wall_face": {
+          "pass_rate": 1.0,
+          "ok": true
+        }
+      },
+      "all_ok": true,
+      "mean_pass_rate": 1.0
+    },
+    "volume_ratio": 1.0,
+    "alignment_rms_mm": 0.2533
+  },
+  "pose": {
+    "symmetric_poses": 2,
+    "chosen": 0,
+    "chosen_by": "loads",
+    "scores": [
+      1.0,
+      0.6713
+    ]
+  },
+  "reinforce": {
+    "valid": true,
+    "reason": "ok",
+    "alignment": "restored_frame",
+    "interfaces": {
+      "per_interface": {
+        "pipe_seat": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "screw_left": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "screw_right": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "wall_face": {
+          "pass_rate": 1.0,
+          "ok": true
+        }
+      },
+      "all_ok": true,
+      "mean_pass_rate": 1.0
+    },
+    "constraints": {
+      "envelope_ok": true,
+      "bbox": [
+        [
+          -26.003,
+          -8.02,
+          -0.002
+        ],
+        [
+          26.003,
+          8.02,
+          22.817
+        ]
+      ],
+      "keepouts_ok": true,
+      "keepout_intrusion_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_ok": true,
+      "mass_g": 4.709,
+      "mass_cap_g": 4.94
+    },
+    "gates": {
+      "interfaces_ok": true,
+      "envelope_ok": true,
+      "keepouts_ok": true,
+      "mass_ok": true
+    },
+    "score": 0.9944,
+    "fea": {
+      "service": {
+        "safety_factor": 2.068,
+        "strong_safety_factor": 2.07,
+        "weak_safety_factor": 1.021,
+        "ratio_to_strong": 0.9988,
+        "hot_spot_stress_mpa": 19.34,
+        "hidden": false,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_a+": {
+        "safety_factor": 1.627,
+        "strong_safety_factor": 1.641,
+        "weak_safety_factor": 0.805,
+        "ratio_to_strong": 0.9914,
+        "hot_spot_stress_mpa": 24.59,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_a-": {
+        "safety_factor": 3.082,
+        "strong_safety_factor": 3.04,
+        "weak_safety_factor": 1.523,
+        "ratio_to_strong": 1.0,
+        "hot_spot_stress_mpa": 12.98,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_b+": {
+        "safety_factor": 2.009,
+        "strong_safety_factor": 2.036,
+        "weak_safety_factor": 0.97,
+        "ratio_to_strong": 0.9864,
+        "hot_spot_stress_mpa": 19.92,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_b-": {
+        "safety_factor": 2.088,
+        "strong_safety_factor": 2.097,
+        "weak_safety_factor": 1.023,
+        "ratio_to_strong": 0.9957,
+        "hot_spot_stress_mpa": 19.16,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      }
+    },
+    "survives_all_loads": true,
+    "efficiency_vs_strong": 0.9915
+  },
+  "load_inference": {
+    "provided": true,
+    "score": 1.0,
+    "supports": {
+      "score": 1.0,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    "contact": {
+      "score": 1.0,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    "load_location": {
+      "score": 1.0,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    "direction": {
+      "score": 1.0,
+      "angle_deg": 0.01
+    },
+    "magnitude": {
+      "score": 1.0,
+      "ratio_to_true": 1.0
+    },
+    "fracture_consistency": {
+      "score": 1.0,
+      "predicted_vs_actual_break_mm": 0.0,
+      "crack_plane_angle_deg": 0.8,
+      "weak_part_safety_factor_under_inferred_load": 0.999,
+      "fea_error": ""
+    }
+  },
+  "diagnosis": {
+    "provided": false
+  },
+  "mendscore": 0.9935,
+  "summary": {
+    "mendscore": 0.9935,
+    "restore": 0.9991,
+    "reinforce": 0.9944,
+    "load_inference": 1.0
+  }
+}

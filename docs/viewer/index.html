@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mend-Bench part viewer</title>
+<meta name="claude:search" content="An interactive 3D viewer for three 3D-printed benchmark parts: an L shelf bracket, a J wall hook and a flanged hub. Each part is shown three ways side by side, the weak original, the designer's strong version and an AI agent's reinforced redesign, with cameras that turn together. Overlays show the true loads, the loads the agent inferred, the supports and the crack, with the benchmark scores below.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm inspection sheet from an engineering lab; facts first, no decoration.
+   IDEA: the side-by-side comparison plate in a failure-analysis report: original, fix, candidate.
+   PICTURE: three live 3D viewports that turn together, with load arrows drawn on the parts.
+   COLOUR and TYPE: white, ink #121212, red #e3120b for the true load, slate #2e6f8e strong part, copper for the agent; Source Serif 4 titles, Inter text.
+   LAYOUT: headline, part tabs, the three viewports in one row (stacked on phones), overlay toggles, then scores and notes. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#5b6670,#9fb0ba);--panel:light-dark(#e3ecf0,#18252c);--rule:light-dark(#c9d5db,#2a3a43);--red:#e3120b;--slate:light-dark(#2e6f8e,#6fb0cf);--cu:light-dark(#b8641f,#e39552);--grey:light-dark(#8c949b,#a7b0b6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.4vw,48px) max(5vw,16px);max-width:1340px;margin:0 auto}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:13px;padding:3px 10px;margin-bottom:14px}
+h1{font:600 clamp(28px,3.6vw,44px)/1.08 "Source Serif 4",Georgia,serif;margin:0 0 12px;text-wrap:balance;max-width:26ch}
+.lede{color:var(--mute);max-width:70ch;margin:0}
+.parts{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 14px}
+.parts button,.tg{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.parts button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,.tg:focus-within{outline:3px solid var(--slate);outline-offset:2px}
+.views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.view{background:var(--panel);border-top:4px solid var(--c)}
+.scanrow{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);margin-bottom:18px;align-items:start}
+.scanpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cv.tall{height:clamp(280px,32vw,440px)}.scaninfo p{margin:0 0 12px;max-width:62ch}.scaninfo .key{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+.view header{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 12px 0;font-size:14px}
+.view header b{font-weight:600}.view header span{color:var(--mute);white-space:nowrap}
+.cv{position:relative;height:clamp(260px,34vw,420px);touch-action:none}
+.cv canvas{position:absolute;inset:0;width:100%!important;height:100%!important;cursor:grab}
+.hint{font-size:13px;color:var(--mute);margin:8px 0 0}
+.toggles{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tg{display:inline-flex;align-items:center;gap:8px;padding:0 14px}
+.tg input{width:18px;height:18px;accent-color:var(--ink)}
+.sw{width:22px;height:4px;background:var(--k)}.sw.dot{width:10px;height:10px;border-radius:50%}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);border-top:1px solid var(--rule)}
+h2{font:600 22px/1.2 "Source Serif 4",Georgia,serif;margin:0 0 10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px 8px 0;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-weight:600;font-size:13px;color:var(--mute)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:6px;background:var(--rule);margin-top:4px}.bar i{display:block;height:100%;background:var(--ink)}
+.note p{margin:0 0 10px;max-width:62ch}.flag{border-left:4px solid var(--red);padding:8px 12px;background:var(--panel)}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px}
+@media(max-width:860px){.scanrow{grid-template-columns:minmax(0,1fr)}.views{grid-template-columns:minmax(0,1fr)}.cv{height:300px}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+<section class="band">
+  <span class="tab">Mend-Bench · Fable 5.2 on the printed parts</span>
+  <h1>Fable rebuilt all three parts and read the hook and flange loads right, but swapped the bracket's legs</h1>
+  <p class="lede">For each part: the broken scans the agent is handed, then three versions side by side in your STEP frame: the weak original, your strong version and Fable's reinforced redesign. Drag any view to turn all three; scroll or pinch to zoom.</p>
+  <div class="parts" role="group" aria-label="Part">
+    <button id="b-phys_bracket" data-p="phys_bracket">L shelf bracket</button>
+    <button id="b-phys_hook" data-p="phys_hook">J wall hook</button>
+    <button id="b-phys_flange" data-p="phys_flange">Flanged hub</button>
+  </div>
+  <div class="scanrow">
+    <div class="scanpair">
+      <div class="view" style="--c:#2e6f8e"><header><b>fragment_0.ply</b><span id="m-scan0"></span></header><div class="cv tall" id="cv-scan0"><div class="loading">Loading scans…</div></div></div>
+      <div class="view" style="--c:#c8742a"><header><b>fragment_1.ply</b><span id="m-scan1"></span></header><div class="cv tall" id="cv-scan1"><div class="loading">Loading scans…</div></div></div>
+    </div>
+    <div class="scaninfo"><h2>The test input</h2>
+      <p>This is all the geometry the agent gets: one point cloud per broken piece in <code>/app/inputs/scan/</code>, in millimetres, each scanned on its own and dropped in an <b>arbitrary, unrelated pose</b>. Each point has a position and a surface normal; there's no mesh and no CAD, and nothing says which piece is which or how they fit. The scans have noise, small gaps in coverage, and rough fracture surfaces.</p>
+      <table id="scanfiles"></table>
+      <p class="hint">Each pane shows one file in its own orientation, exactly as given (about 40% of its points, shaded by their normals). The files' shared coordinates put the pieces far apart, so each pane is framed on its piece. Drag to turn, scroll to zoom. Below: the part the agent had to rebuild, and what it made.</p>
+    </div>
+  </div>
+  <div class="views" id="views">
+    <div class="view" style="--c:var(--grey)"><header><b>Weak original</b><span id="m-weak"></span></header><div class="cv" id="cv-weak"><div class="loading">Loading meshes…</div></div></div>
+    <div class="view" style="--c:var(--slate)"><header><b>Your strong part</b><span id="m-strong"></span></header><div class="cv" id="cv-strong"><div class="loading">Loading meshes…</div></div></div>
+    <div class="view" style="--c:var(--cu)"><header><b>Fable 5.2 reinforced</b><span id="m-fable"></span></header><div class="cv" id="cv-fable"><div class="loading">Loading meshes…</div></div></div>
+  </div>
+  <div class="toggles">
+    <label class="tg"><input type="checkbox" id="o-true" checked><span class="sw" style="--k:#e3120b"></span>True load</label>
+    <label class="tg"><input type="checkbox" id="o-fable" checked><span class="sw" style="--k:var(--cu)"></span>Fable's inferred load</label>
+    <label class="tg"><input type="checkbox" id="o-fix"><span class="sw dot" style="--k:var(--ink)"></span>Supports</label>
+    <label class="tg"><input type="checkbox" id="o-crack" checked><span class="sw dot" style="--k:#e3120b"></span>Crack origin</label>
+    <button class="tg" id="reset">Reset view</button>
+  </div>
+  <p class="hint">Arrows point along the force and end where it acts; length is fixed, so read magnitudes in the table. The flange's true load is a lever: two opposing bore forces.</p>
+</section>
+<section class="band grid2">
+  <div><h2 id="t-title">Scores</h2><table id="scores"></table></div>
+  <div class="note" id="note"></div>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const NOTES = {
+  phys_bracket: `<p>Restore was near perfect (IoU 0.995, every hole and face in place). Fable's reinforcement fills the whole side with a gusset: worst-case safety factor 6.5 against 3.8 for your strong part, at 36.0 of 36.3 g allowed.</p>
+  <p class="flag">The loads are the miss. Both legs carry the same hole pattern, and Fable swapped them: it bolted the leg that cracked and pushed on the leg that's screwed to the wall. Its force is 90° off and its predicted crack lands 31 mm from the real one, which was the clue it didn't act on.</p>`,
+  phys_hook: `<p>Every load sub-score right: supports, contact, load location, direction (0.01° off), magnitude (1.2× true) and a predicted crack 1.4 mm from the real one.</p>
+  <p>The reinforcement closes the curl into a solid block. It passes every limit but is weaker than yours: safety factor 1.96 against 2.37 in the worst hidden case, so reinforce scores 0.87.</p>`,
+  phys_flange: `<p>Near full marks on the hardest part. Fable found the five bolts, the plate contact and where the shaft bears in the bore. It modelled the shaft as one 3,500 N push at the free end of the bore rather than a lever's two opposing forces, but that push lines up with the lever's main bore force (0.04° off, within 2× in size), and its predicted crack lands 0.4 mm from the real one.</p>
+  <p>The reinforcement adds material to the hub while keeping the keyway, bore and bolt holes exact: worst-case safety factor 1.81 against 1.52 for your strong part, at 39.1 of 39.5 g allowed.</p>
+  <p class="flag">The first score for this trial was 0 for reinforce, from a verifier bug: its alignment stopped a few degrees off around the bore, so the keyway check failed. The alignment is fixed, and these are the re-scored numbers.</p>`
+};
+const LABEL = {phys_bracket:"L shelf bracket", phys_hook:"J wall hook", phys_flange:"Flanged hub"};
+const UP = {phys_bracket:[0,0,1], phys_hook:[0,1,0], phys_flange:[0,1,0]};
+const KEYS = ["weak","strong","fable"];
+const COL = {weak:0x9aa1a7, strong:0x4f8fae, fable:0xc8742a};
+let DATA = null, cur = null;
+const views = {};
+const camera = new THREE.PerspectiveCamera(32, 1, 0.5, 5000);
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer;
+
+function geom(m){
+  const q = new Uint16Array(b64(m.v)), f = new Uint32Array(b64(m.f));
+  const p = new Float32Array(q.length);
+  for (let i = 0; i < q.length; i++) p[i] = m.lo[i % 3] + q[i] / 65535 * m.scale;
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(p, 3));
+  g.setIndex(new THREE.BufferAttribute(f, 1));
+  g.computeVertexNormals();
+  return g;
+}
+function arrow(at, f, len, color){
+  const d = new THREE.Vector3(...f).normalize(), end = new THREE.Vector3(...at);
+  const a = new THREE.ArrowHelper(d, end.clone().addScaledVector(d, -len), len, color, len*0.24, len*0.12);
+  a.line.material.linewidth = 2; a.renderOrder = 10;
+  a.traverse(o => { if (o.material){ o.material.depthTest = false; o.material.transparent = true; } });
+  return a;
+}
+function dot(at, r, color){
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), new THREE.MeshBasicMaterial({color, depthTest:false, transparent:true}));
+  m.position.set(...at); m.renderOrder = 11; return m;
+}
+function setupView(k){
+  const el = document.getElementById("cv-" + k);
+  const r = new THREE.WebGLRenderer({antialias:true, alpha:true});
+  r.setPixelRatio(Math.min(devicePixelRatio, 2));
+  el.appendChild(r.domElement);
+  const scene = new THREE.Scene();
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 0.75));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.75); scene.add(sun);
+  const ctl = new THREE.OrbitControls(camera, r.domElement);
+  ctl.enableDamping = false; ctl.addEventListener("change", renderAll);
+  views[k] = {el, r, scene, sun, ctl, groups:{}};
+}
+function overlays(p, size){
+  const L = size * 0.42, g = {true:new THREE.Group(), fable:new THREE.Group(), fix:new THREE.Group(), crack:new THREE.Group()};
+  p.true_loads.forEach(l => g.true.add(arrow(l.at, l.f, L, 0xe3120b)));
+  p.fable_loads.forEach(l => g.fable.add(arrow(l.at, l.f, L * 0.85, 0xd9822b)));
+  p.fixed.forEach(c => g.fix.add(dot(c, size*0.022, 0x121212)));
+  g.crack.add(dot(p.crack, size*0.03, 0xe3120b));
+  if (p.fable_crack) g.crack.add(dot(p.fable_crack, size*0.024, 0xd9822b));
+  return g;
+}
+function show(pid){
+  if (!DATA || !DATA[pid]) return;
+  cur = pid; const p = DATA[pid];
+  document.querySelectorAll(".parts button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === pid));
+  let box = new THREE.Box3();
+  KEYS.forEach(k => {
+    const v = views[k];
+    if (v.mesh){ v.scene.remove(v.mesh); v.mesh.geometry.dispose(); }
+    Object.values(v.groups).forEach(gr => v.scene.remove(gr));
+    v.mesh = new THREE.Mesh(geom(p.meshes[k]), new THREE.MeshStandardMaterial({color:COL[k], roughness:0.62, metalness:0.05}));
+    v.scene.add(v.mesh);
+    v.mesh.geometry.computeBoundingBox(); box.union(v.mesh.geometry.boundingBox);
+    const sf = p.sf[k] != null ? ` · SF ${p.sf[k].toFixed(2)}` : (k === "fable" ? " · SF not run" : "");
+    document.getElementById("m-" + k).textContent = `${p.mass[k].toFixed(1)} g${sf}`;
+  });
+  const size = box.getSize(new THREE.Vector3()).length();
+  KEYS.forEach(k => { const v = views[k]; v.groups = overlays(p, size); Object.values(v.groups).forEach(gr => v.scene.add(gr)); });
+  views._box = box; views._size = size;
+  resetCam(); applyToggles(); table(pid); showScan(p);
+  document.getElementById("note").innerHTML = `<h2>What happened</h2>` + NOTES[pid];
+  if (location.hash.slice(1) !== pid.slice(5)) history.replaceState(null, "", "#" + pid.slice(5));
+}
+function resetCam(){
+  const c = views._box.getCenter(new THREE.Vector3()), s = views._size, up = new THREE.Vector3(...UP[cur]);
+  camera.up.copy(up);
+  const side = Math.abs(up.z) > 0.5 ? new THREE.Vector3(1.1, -1.4, 0) : new THREE.Vector3(1.1, 0, 1.4);
+  camera.position.copy(c).add(side.normalize().multiplyScalar(s * 1.55)).addScaledVector(up, s * 0.75);
+  camera.near = s * 0.02; camera.far = s * 20; camera.updateProjectionMatrix();
+  KEYS.forEach(k => { views[k].ctl.target.copy(c); views[k].ctl.update(); });
+  renderAll();
+}
+function applyToggles(){
+  const on = {true:o("o-true"), fable:o("o-fable"), fix:o("o-fix"), crack:o("o-crack")};
+  KEYS.forEach(k => Object.entries(views[k].groups).forEach(([n, gr]) => {
+    gr.visible = on[n] && (n !== "fable" || k === "fable") && (n !== "true" || true);
+    if (n === "crack") gr.children.forEach((c, i) => c.visible = i === 0 || k === "fable");
+  }));
+  renderAll();
+}
+const o = id => document.getElementById(id).checked;
+const pct = v => `<div class="bar"><i style="width:${Math.round(v*100)}%"></i></div>`;
+const fmtF = f => { const n = Math.hypot(...f); return `${n.toFixed(0)} N`; };
+function table(pid){
+  const p = DATA[pid], s = p.scores;
+  document.getElementById("t-title").textContent = `Scores · ${LABEL[pid]}`;
+  const rows = [
+    ["Restore (shape + mating faces)", s.restore],
+    ["Reinforce" + (s.reinforce === 0 ? " (gate failed)" : ""), s.reinforce],
+    ["Load inference", s.loads],
+  ];
+  const tl = p.true_loads.map(l => fmtF(l.f)).join(" + "), fl = p.fable_loads.map(l => fmtF(l.f)).join(" + ");
+  document.getElementById("scores").innerHTML =
+    `<thead><tr><th>Stage</th><th style="text-align:right">Score</th></tr></thead><tbody>` +
+    rows.map(([n, v]) => `<tr><td>${n}${pct(v)}</td><td class="n">${v.toFixed(3)}</td></tr>`).join("") +
+    `<tr><td>True load / Fable's</td><td class="n">${tl}<br>${fl}</td></tr>` +
+    `<tr><td>Direction error</td><td class="n">${s.direction_deg.toFixed(1)}°</td></tr>` +
+    `<tr><td>Mass: weak / strong / Fable (cap)</td><td class="n">${p.mass.weak} / ${p.mass.strong} / ${(+p.mass.fable).toFixed(1)} (${p.mass.cap}) g</td></tr></tbody>`;
+}
+function renderAll(){
+  if (!cur) return;
+  KEYS.forEach(k => {
+    const v = views[k], w = v.el.clientWidth, h = v.el.clientHeight;
+    if (!w || !h) return;
+    v.r.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    v.sun.position.copy(camera.position);
+    v.r.render(v.scene, camera);
+  });
+}
+KEYS.forEach(setupView);
+const FRAG = [0x2e6f8e, 0xc8742a];
+const SV = [0, 1].map(i => {
+  const v = {el:document.getElementById("cv-scan" + i), r:new THREE.WebGLRenderer({antialias:true, alpha:true}), scene:new THREE.Scene(), cam:new THREE.PerspectiveCamera(32, 1, 0.5, 10000)};
+  v.r.setPixelRatio(Math.min(devicePixelRatio, 2)); v.el.appendChild(v.r.domElement);
+  v.ctl = new THREE.OrbitControls(v.cam, v.r.domElement); v.ctl.addEventListener("change", () => renderScan(v));
+  new ResizeObserver(() => renderScan(v)).observe(v.el);
+  return v;
+});
+function renderScan(v){
+  const w = v.el.clientWidth, h = v.el.clientHeight; if (!w || !h) return;
+  v.r.setSize(w, h, false); v.cam.aspect = w / h; v.cam.updateProjectionMatrix(); v.r.render(v.scene, v.cam);
+}
+function showScan(p){
+  const L = new THREE.Vector3(0.45, -0.55, 0.7).normalize();
+  p.scans.forEach((s, i) => {
+    const v = SV[i];
+    while (v.scene.children.length) { const c = v.scene.children.pop(); c.geometry && c.geometry.dispose(); }
+    const q = new Uint16Array(b64(s.v)), nb = new Int8Array(b64(s.nrm)), a = new Float32Array(q.length), col = new Float32Array(q.length);
+    const base = new THREE.Color(FRAG[i]);
+    for (let k = 0; k < q.length; k++) a[k] = s.lo[k % 3] + q[k] / 65535 * s.scale;
+    for (let k = 0; k < s.n; k++) {
+      const sh = 0.55 + 0.6 * Math.abs((nb[3*k] * L.x + nb[3*k+1] * L.y + nb[3*k+2] * L.z) / 127);
+      col[3*k] = base.r * sh; col[3*k+1] = base.g * sh; col[3*k+2] = base.b * sh;
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(a, 3)); g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+    g.computeBoundingBox();
+    const sz = g.boundingBox.getSize(new THREE.Vector3()).length(), c = g.boundingBox.getCenter(new THREE.Vector3());
+    v.scene.add(new THREE.Points(g, new THREE.PointsMaterial({size:sz * 0.014, vertexColors:true, sizeAttenuation:true})));
+    v.cam.up.set(0, 0, 1); v.cam.near = sz * 0.01; v.cam.far = sz * 20;
+    v.cam.position.copy(c).add(new THREE.Vector3(0.9, -1.2, 0.7).normalize().multiplyScalar(sz * 1.9));
+    v.ctl.target.copy(c); v.ctl.update(); renderScan(v);
+    const f = p.scan_info[i];
+    document.getElementById("m-scan" + i).textContent = `${f.n.toLocaleString()} points · ${f.size.map(x => x.toFixed(0)).join(" × ")} mm`;
+  });
+  document.getElementById("scanfiles").innerHTML = `<thead><tr><th>File</th><th style="text-align:right">Points</th><th style="text-align:right">Extent (mm)</th></tr></thead><tbody>` +
+    p.scan_info.map((f, i) => `<tr><td><span class="key" style="background:#${FRAG[i].toString(16).padStart(6,"0")}"></span>${f.file}</td><td class="n">${f.n.toLocaleString()}</td><td class="n">${f.size.map(v => v.toFixed(0)).join(" × ")}</td></tr>`).join("") + `</tbody>`;
+}
+const ro = new ResizeObserver(renderAll); KEYS.forEach(k => ro.observe(views[k].el));
+document.querySelectorAll(".parts button").forEach(b => b.addEventListener("click", () => show(b.dataset.p)));
+["o-true","o-fable","o-fix","o-crack"].forEach(id => document.getElementById(id).addEventListener("change", applyToggles));
+document.getElementById("reset").addEventListener("click", resetCam);
+const fromHash = () => { const h = location.hash.slice(1); return DATA && DATA["phys_" + h] ? "phys_" + h : "phys_bracket"; };
+addEventListener("hashchange", () => show(fromHash()));
+fetch("parts.json").then(r => r.json()).then(d => {
+  DATA = d; document.querySelectorAll(".loading").forEach(e => e.remove()); show(fromHash());
+}).catch(() => document.querySelectorAll(".loading").forEach(e => e.textContent = "Couldn't load the meshes."));
+}
+</script>
+</body>
+</html>

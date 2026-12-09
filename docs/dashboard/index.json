@@ -1,0 +1,632 @@
+{
+ "parts": {
+  "bar_clamp_arm": {
+   "label": "Bar clamp arm",
+   "group": "harder"
+  },
+  "bellcrank": {
+   "label": "Bellcrank",
+   "group": "harder"
+  },
+  "clevis_bracket": {
+   "label": "Clevis bracket",
+   "group": "harder"
+  },
+  "hinge_leaf": {
+   "label": "Hinge leaf",
+   "group": "harder"
+  },
+  "lifting_lug": {
+   "label": "Lifting lug",
+   "group": "harder"
+  },
+  "motor_mount": {
+   "label": "Motor mount",
+   "group": "harder"
+  },
+  "phys_arm": {
+   "label": "Crank arm",
+   "group": "printed"
+  },
+  "phys_bracket": {
+   "label": "L shelf bracket",
+   "group": "printed"
+  },
+  "phys_coupling": {
+   "label": "90\u00b0 elbow",
+   "group": "printed"
+  },
+  "phys_flange": {
+   "label": "Flanged hub",
+   "group": "printed"
+  },
+  "phys_hook": {
+   "label": "J wall hook",
+   "group": "printed"
+  },
+  "pipe_saddle": {
+   "label": "Pipe saddle",
+   "group": "harder"
+  },
+  "shaft_coupler": {
+   "label": "Shaft coupler",
+   "group": "harder"
+  },
+  "snap_hook": {
+   "label": "Snap hook",
+   "group": "harder"
+  },
+  "tee_plate": {
+   "label": "Tee plate",
+   "group": "harder"
+  }
+ },
+ "agents": {
+  "fable": {
+   "label": "Fable 5.2",
+   "scores": {
+    "bar_clamp_arm": {
+     "restore": 0.9992,
+     "reinforce": 1.0,
+     "loads": 0.9658,
+     "reason": "ok",
+     "sub": {
+      "supports": 1.0,
+      "contact": 1.0,
+      "load_location": 1.0,
+      "direction": 0.7949,
+      "magnitude": 1.0,
+      "fracture_consistency": 1.0
+     },
+     "cost": 2.83
+    },
+    "bellcrank": {
+     "restore": 0.9998,
+     "reinforce": 1.0,
+     "loads": 0.8333,
+     "reason": "ok",
+     "sub": {
+      "supports": 1.0,
+      "contact": 0.0,
+      "load_location": 1.0,
+      "direction": 1.0,
+      "magnitude": 1.0,
+      "fracture_consistency": 1.0
+     },
+     "cost": 2.11
+    },
+    "clevis_bracket": {
+     "restore": 0.9996,
+     "reinforce": 1.0,
+     "loads": 0.6218,
+     "reason": "ok",
+     "sub": {
+      "supports": 1.0,
+      "contact": 1.0,
+      "load_location": 1.0,
+      "direction": 0.0,
+      "magnitude": 0.6781,
+      "fracture_consistency": 0.0528
+     },
+     "cost": 4.69
+    },
+    "hinge_leaf": {
+     "restore": 0.9962,
+     "reinforce": 1.0,
+     "loads": 0.5351,
+     "reason": "ok",
+     "sub": {
+      "supports": 1.0,
+      "contact": 0.0,
+      "load_location": 0.5331,
+      "direction": 1.0,
+      "magnitude": 0.6775,
+      "fracture_consistency": 0.0
+     },
+     "cost": 2.9
+    },
+    "lifting_lug": {
+     "restore": 0.9996,
+     "reinforce": 0.0,
+     "loads": 0.6659,
+     "reason": "gate(s) failed: ['keepouts_ok']",
+     "sub": {
+      "supports": 1.0,
+      "contact": 1.0,
+      "load_location": 1.0,
+      "direction": 0.0,
+      "magnitude": 0.9527,
+      "fracture_consistency": 0.0429
+     },
+     "cost": 2.97
+    },
+    "motor_mount": {
+     "restore": 0.9995,
+     "reinforce": 0.8483,
+     "loads": 0.3333,
+     "reason": "ok",
+     "sub": {
+      "supports": 1.0,
+      "contact": 1.0,
+      "load_location": 0.0,
+      "direction": 0.0,
+      "magnitude": 0.0,
+      "fracture_consistency": 0.0
+     },
+     "cost": 4.75
+    },
+    "phys_arm": {
+     "restore": 0.9997,
+     "reinforce": 1.0,
+     "loads": 1.0,
+     "reason": "ok",
+     "sub": {
+      "supports": 1.0,
+      "contact": 1.0,
+      "load_location": 1.0,
+      "direction": 1.0,
+      "magnitude": 1.0,
+      "fracture_consistency": 1.0
+     },
+     "cost": 2.1
+    },
+    "phys_bracket": {
+     "restore": 0.9973,
+     "reinforce": 1.0,
+     "loads": 1.0,
+     "reason": "ok",
+     "sub": {
+      "supports": 1.0,
+      "contact": 1.0,
+      "load_location": 1.0,
+      "direction": 1.0,
+      "magnitude": 1.0,
+      "fracture_consistency": 1.0
+     },
+     "cost": 2.43
+    },
+    "phys_coupling": {
+     "restore": 1.0,
+     "reinforce": 1.0,
+     "loads": 1.0,
+     "reason": "ok",
+     "sub": {
+      "supports": 1.0,
+      "contact": 1.0,
+      "load_location": 1.0,
+      "direction": 1.0,
+      "magnitude": 1.0,
+      "fracture_consistency": 1.0
+     },
+     "cost": 4.88
+    },
+    "phys_flange": {
+     "restore": 0.9964,
+     "reinforce": 1.0,
+     "loads": 1.0,
+     "reason": "ok",
+     "sub": {
+      "supports": 1.0,
+      "contact": 1.0,
+      "load_location": 1.0,
+      "direction": 1.0,
+      "magnitude": 1.0,
+      "fracture_consistency": 1.0
+     },
+     "cost": 4.38
+    },
+    "phys_hook": {
+     "restore": 0.9888,
+     "reinforce": 0.8688,
+     "loads": 1.0,
+     "reason": "ok",
+     "sub": {
+      "supports": 1.0,
+      "contact": 1.0,
+      "load_location": 1.0,
+      "direction": 1.0,
+      "magnitude": 1.0,
+      "fracture_consistency": 1.0
+     },
+     "cost": 2.96
+    },
+    "pipe_saddle": {
+     "restore": 0.9994,
+     "reinforce": 0.0,
+     "loads": 0.8473,
+     "reason": "gate(s) failed: ['envelope_ok']",
+     "sub": {
+      "supports": 1.0,
+      "contact": 1.0,
+      "load_location": 1.0,
+      "direction": 0.1902,
+      "magnitude": 1.0,
+      "fracture_consistency": 0.8935
+     },
+     "cost": 2.29
+    },
+    "shaft_coupler": {
+     "restore": 0.9985,
+     "reinforce": 1.0,
+     "loads": 0.3678,
+     "reason": "ok",
+     "sub": {
+      "supports": 0.2127,
+      "contact": 1.0,
+      "load_location": 0.0,
+      "direction": 0.0,
+      "magnitude": 0.6167,
+      "fracture_consistency": 0.3772
+     },
+     "cost": 3.12
+    },
+    "snap_hook": {
+     "restore": 0.9851,
+     "reinforce": 0.0,
+     "loads": 0.6667,
+     "reason": "gate(s) failed: ['keepouts_ok']",
+     "sub": {
+      "supports": 1.0,
+      "contact": 1.0,
+      "load_location": 1.0,
+      "direction": 0.0,
+      "magnitude": 0.0,
+      "fracture_consistency": 1.0
+     },
+     "cost": 3.15
+    },
+    "tee_plate": {
+     "restore": 0.9994,
+     "reinforce": 1.0,
+     "loads": 0.8333,
+     "reason": "ok",
+     "sub": {
+      "supports": 1.0,
+      "contact": 0.0,
+      "load_location": 1.0,
+      "direction": 1.0,
+      "magnitude": 1.0,
+      "fracture_consistency": 1.0
+     },
+     "cost": 4.95
+    }
+   }
+  },
+  "gemini4neon": {
+   "label": "Gemini 4 Neon",
+   "scores": {
+    "bar_clamp_arm": {
+     "restore": 0.9992,
+     "reinforce": 0.0,
+     "loads": 0.0,
+     "reason": "missing reinforced.step",
+     "sub": {
+      "supports": null,
+      "contact": null,
+      "load_location": null,
+      "direction": null,
+      "magnitude": null,
+      "fracture_consistency": null
+     },
+     "cost": 4.04
+    },
+    "bellcrank": {
+     "restore": 0.9998,
+     "reinforce": 0.0,
+     "loads": 0.7917,
+     "reason": "gate(s) failed: ['envelope_ok']",
+     "sub": {
+      "supports": 0.75,
+      "contact": 0.0,
+      "load_location": 1.0,
+      "direction": 1.0,
+      "magnitude": 1.0,
+      "fracture_consistency": 1.0
+     },
+     "cost": 12.03
+    },
+    "lifting_lug": {
+     "restore": 0.0,
+     "reinforce": 0.0,
+     "loads": 0.0,
+     "reason": "missing reinforced.step",
+     "sub": {
+      "supports": null,
+      "contact": null,
+      "load_location": null,
+      "direction": null,
+      "magnitude": null,
+      "fracture_consistency": null
+     },
+     "cost": 1.71
+    },
+    "phys_bracket": {
+     "restore": 0.9998,
+     "reinforce": 0.0,
+     "loads": 0.0,
+     "reason": "missing reinforced.step",
+     "sub": {
+      "supports": null,
+      "contact": null,
+      "load_location": null,
+      "direction": null,
+      "magnitude": null,
+      "fracture_consistency": null
+     },
+     "cost": 8.99
+    }
+   }
+  },
+  "gpt62astra": {
+   "label": "GPT-6.2 Astra",
+   "scores": {
+    "bar_clamp_arm": {
+     "restore": 0.9987,
+     "reinforce": 0.0,
+     "loads": 0.9502,
+     "reason": "gate(s) failed: ['envelope_ok']",
+     "sub": {
+      "supports": 1.0,
+      "contact": 1.0,
+      "load_location": 0.9066,
+      "direction": 0.7949,
+      "magnitude": 1.0,
+      "fracture_consistency": 1.0
+     },
+     "cost": 6.41
+    },
+    "bellcrank": {
+     "restore": 0.999,
+     "reinforce": 0.0,
+     "loads": 0.7917,
+     "reason": "gate(s) failed: ['interfaces_ok', 'envelope_ok']",
+     "sub": {
+      "supports": 0.75,
+      "contact": 0.0,
+      "load_location": 1.0,
+      "direction": 1.0,
+      "magnitude": 1.0,
+      "fracture_consistency": 1.0
+     },
+     "cost": 7.83
+    }
+   }
+  },
+  "gpt62astra-codex": {
+   "label": "GPT-6.2 Astra (Codex)",
+   "scores": {
+    "bar_clamp_arm": {
+     "restore": 0.9987,
+     "reinforce": 1.0,
+     "loads": 0.9658,
+     "reason": "ok",
+     "sub": {
+      "supports": 1.0,
+      "contact": 1.0,
+      "load_location": 1.0,
+      "direction": 0.7949,
+      "magnitude": 1.0,
+      "fracture_consistency": 1.0
+     },
+     "cost": 3.94
+    },
+    "bellcrank": {
+     "restore": 0.9987,
+     "reinforce": 1.0,
+     "loads": 0.8333,
+     "reason": "ok",
+     "sub": {
+      "supports": 1.0,
+      "contact": 0.0,
+      "load_location": 1.0,
+      "direction": 1.0,
+      "magnitude": 1.0,
+      "fracture_consistency": 1.0
+     },
+     "cost": 3.42
+    },
+    "clevis_bracket": {
+     "restore": 0.9993,
+     "reinforce": 0.9998,
+     "loads": 0.8869,
+     "reason": "ok",
+     "sub": {
+      "supports": 1.0,
+      "contact": 1.0,
+      "load_location": 1.0,
+      "direction": 0.3213,
+      "magnitude": 1.0,
+      "fracture_consistency": 1.0
+     },
+     "cost": 6.14
+    },
+    "hinge_leaf": {
+     "restore": 0.9962,
+     "reinforce": 1.0,
+     "loads": 0.77,
+     "reason": "ok",
+     "sub": {
+      "supports": 1.0,
+      "contact": 0.0,
+      "load_location": 0.75,
+      "direction": 0.8701,
+      "magnitude": 1.0,
+      "fracture_consistency": 1.0
+     },
+     "cost": 3.95
+    },
+    "lifting_lug": {
+     "restore": 0.9997,
+     "reinforce": 0.0,
+     "loads": 0.8644,
+     "reason": "gate(s) failed: ['keepouts_ok']",
+     "sub": {
+      "supports": 1.0,
+      "contact": 1.0,
+      "load_location": 1.0,
+      "direction": 0.1861,
+      "magnitude": 1.0,
+      "fracture_consistency": 1.0
+     },
+     "cost": 5.18
+    },
+    "motor_mount": {
+     "restore": 0.9996,
+     "reinforce": 0.0,
+     "loads": 0.7218,
+     "reason": "gate(s) failed: ['keepouts_ok']",
+     "sub": {
+      "supports": 1.0,
+      "contact": 1.0,
+      "load_location": 0.75,
+      "direction": 0.0,
+      "magnitude": 0.5808,
+      "fracture_consistency": 1.0
+     },
+     "cost": 7.56
+    },
+    "phys_arm": {
+     "restore": 0.9998,
+     "reinforce": 1.0,
+     "loads": 0.6573,
+     "reason": "ok",
+     "sub": {
+      "supports": 1.0,
+      "contact": 1.0,
+      "load_location": 1.0,
+      "direction": 0.0,
+      "magnitude": 0.6396,
+      "fracture_consistency": 0.3045
+     },
+     "cost": 2.02
+    },
+    "phys_bracket": {
+     "restore": 0.9999,
+     "reinforce": 1.0,
+     "loads": 0.6667,
+     "reason": "ok",
+     "sub": {
+      "supports": 1.0,
+      "contact": 0.0,
+      "load_location": 1.0,
+      "direction": 1.0,
+      "magnitude": 1.0,
+      "fracture_consistency": 0.0
+     },
+     "cost": 5.23
+    },
+    "phys_coupling": {
+     "restore": 0.999,
+     "reinforce": 1.0,
+     "loads": 1.0,
+     "reason": "ok",
+     "sub": {
+      "supports": 1.0,
+      "contact": 1.0,
+      "load_location": 1.0,
+      "direction": 1.0,
+      "magnitude": 1.0,
+      "fracture_consistency": 1.0
+     },
+     "cost": 3.17
+    },
+    "phys_flange": {
+     "restore": 0.9995,
+     "reinforce": 1.0,
+     "loads": 0.9361,
+     "reason": "ok",
+     "sub": {
+      "supports": 1.0,
+      "contact": 1.0,
+      "load_location": 1.0,
+      "direction": 1.0,
+      "magnitude": 1.0,
+      "fracture_consistency": 0.6168
+     },
+     "cost": 6.55
+    },
+    "phys_hook": {
+     "restore": 0.9989,
+     "reinforce": 0.8617,
+     "loads": 0.9918,
+     "reason": "ok",
+     "sub": {
+      "supports": 1.0,
+      "contact": 0.9505,
+      "load_location": 1.0,
+      "direction": 1.0,
+      "magnitude": 1.0,
+      "fracture_consistency": 1.0
+     },
+     "cost": 3.1
+    },
+    "pipe_saddle": {
+     "restore": 0.9996,
+     "reinforce": 1.0,
+     "loads": 0.6574,
+     "reason": "ok",
+     "sub": {
+      "supports": 1.0,
+      "contact": 0.1738,
+      "load_location": 0.6732,
+      "direction": 0.8295,
+      "magnitude": 1.0,
+      "fracture_consistency": 0.2677
+     },
+     "cost": 2.16
+    },
+    "shaft_coupler": {
+     "restore": 0.9984,
+     "reinforce": 1.0,
+     "loads": 0.4124,
+     "reason": "ok",
+     "sub": {
+      "supports": 1.0,
+      "contact": 1.0,
+      "load_location": 0.0,
+      "direction": 0.0,
+      "magnitude": 0.4742,
+      "fracture_consistency": 0.0
+     },
+     "cost": 9.86
+    },
+    "snap_hook": {
+     "restore": 0.985,
+     "reinforce": 0.0,
+     "loads": 0.7315,
+     "reason": "gate(s) failed: ['envelope_ok']",
+     "sub": {
+      "supports": 1.0,
+      "contact": 1.0,
+      "load_location": 1.0,
+      "direction": 0.0,
+      "magnitude": 0.3892,
+      "fracture_consistency": 1.0
+     },
+     "cost": 2.79
+    },
+    "tee_plate": {
+     "restore": 0.999,
+     "reinforce": 0.9808,
+     "loads": 0.8333,
+     "reason": "ok",
+     "sub": {
+      "supports": 1.0,
+      "contact": 0.0,
+      "load_location": 1.0,
+      "direction": 1.0,
+      "magnitude": 1.0,
+      "fracture_consistency": 1.0
+     },
+     "cost": 0.54
+    }
+   }
+  }
+ },
+ "agent_order": [
+  "fable",
+  "gpt62astra",
+  "gemini4neon",
+  "gpt62astra-codex"
+ ]
+}

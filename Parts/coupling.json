@@ -1,0 +1,162 @@
+{
+  "part_id": "phys_coupling",
+  "weak_step": "PART5_COUPLING_WEAK.step",
+  "strong_step": "PART5_COUPLING_STRONG.step",
+  "context_minimal": "A 3D-printed (PLA) part. It broke in service. Nothing is recorded about how it was mounted or what loaded it.",
+  "context": "A 3D-printed (PLA) 90\u00b0 elbow joining two 20 mm tubes. One tube is held fixed; the other is pushed so that the angle between the tubes tries to close. The elbow broke.",
+  "load_description": "Tube in the X socket held fixed; the tube in the Z socket is pushed toward the X tube (+X), closing the 90\u00b0 angle.",
+  "load_case": {
+    "name": "bent_closed",
+    "fixed": [
+      {
+        "kind": "cylinder",
+        "center": [
+          37.25,
+          0,
+          0
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "radius": 10.0,
+        "half_length": 12.25
+      }
+    ],
+    "load": [
+      {
+        "kind": "cylinder",
+        "center": [
+          0,
+          0,
+          37.25
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "radius": 10.0,
+        "half_length": 12.25
+      }
+    ],
+    "force": [
+      1550.0,
+      0.0,
+      0.0
+    ],
+    "force_note": "FEA estimate of the weak part's breaking load; replace with the force you measured when it broke."
+  },
+  "hidden_tilt_deg": 15,
+  "interfaces": [
+    {
+      "name": "x_socket",
+      "kind": "hole",
+      "center": [
+        37.25,
+        0,
+        0
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "radius": 10.0
+    },
+    {
+      "name": "z_socket",
+      "kind": "hole",
+      "center": [
+        0,
+        0,
+        37.25
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "radius": 10.0
+    },
+    {
+      "name": "x_end",
+      "kind": "plane",
+      "point": [
+        50,
+        0,
+        0
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "z_end",
+      "kind": "plane",
+      "point": [
+        0,
+        0,
+        50
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "envelope": {
+    "lo": [
+      -15,
+      -15,
+      -15
+    ],
+    "hi": [
+      50,
+      15,
+      50
+    ]
+  },
+  "keepouts": [
+    {
+      "kind": "cylinder",
+      "center": [
+        37.75,
+        0,
+        0
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "radius": 9.95,
+      "half_length": 12.2
+    },
+    {
+      "kind": "cylinder",
+      "center": [
+        0,
+        0,
+        37.75
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "radius": 9.95,
+      "half_length": 12.2
+    }
+  ],
+  "mass_cap_factor": 1.1,
+  "constraints_text": "- Keep both sockets (bore and depth) and both end faces exactly as they are.\n- Stay inside the original's bounding box.\n- Nothing inside either socket (the tubes go there).",
+  "fea": {
+    "mesh_size": 1.4,
+    "exclusion": 2.0
+  }
+}

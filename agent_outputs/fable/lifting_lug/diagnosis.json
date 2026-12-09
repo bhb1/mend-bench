@@ -1,0 +1,8 @@
+{
+ "failure_location": [
+  0.0,
+  -2.0,
+  5.6
+ ],
+ "cause": "Sideways force on the cross hole (along the hole axis) bent the thin 4 mm lug about its weak axis; peak tensile bending stress at the sharp lug-to-base root corner cracked it flat across the root, about 0.6 mm above the base plate."
+}

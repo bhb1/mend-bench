@@ -1,0 +1,170 @@
+{
+  "part_id": "bellcrank",
+  "restore": {
+    "valid": true,
+    "reason": "ok",
+    "score": 0.9998,
+    "iou": 0.9996,
+    "chamfer_mm": 0.232,
+    "fracture_zone_chamfer_mm": 0.2324,
+    "interfaces": {
+      "per_interface": {
+        "pivot": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "end_a": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "end_b": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "underside": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "top": {
+          "pass_rate": 1.0,
+          "ok": true
+        }
+      },
+      "all_ok": true,
+      "mean_pass_rate": 1.0
+    },
+    "volume_ratio": 1.0,
+    "alignment_rms_mm": 0.2254
+  },
+  "reinforce": {
+    "valid": true,
+    "reason": "ok",
+    "alignment": "restored_frame",
+    "interfaces": {
+      "per_interface": {
+        "pivot": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "end_a": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "end_b": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "underside": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "top": {
+          "pass_rate": 1.0,
+          "ok": true
+        }
+      },
+      "all_ok": true,
+      "mean_pass_rate": 1.0
+    },
+    "constraints": {
+      "envelope_ok": true,
+      "bbox": [
+        [
+          -37.999,
+          -8.002,
+          -0.011
+        ],
+        [
+          8.002,
+          32.007,
+          6.009
+        ]
+      ],
+      "keepouts_ok": true,
+      "keepout_intrusion_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_ok": true,
+      "mass_g": 3.989,
+      "mass_cap_g": 5.6
+    },
+    "gates": {
+      "interfaces_ok": true,
+      "envelope_ok": true,
+      "keepouts_ok": true,
+      "mass_ok": true
+    },
+    "score": 0.2823,
+    "fea": {
+      "service": {
+        "safety_factor": 1.013,
+        "strong_safety_factor": 3.913,
+        "weak_safety_factor": 1.017,
+        "ratio_to_strong": 0.2588,
+        "hot_spot_stress_mpa": 39.5,
+        "hidden": false,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_a+": {
+        "safety_factor": 1.052,
+        "strong_safety_factor": 4.135,
+        "weak_safety_factor": 1.061,
+        "ratio_to_strong": 0.2545,
+        "hot_spot_stress_mpa": 38.01,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_a-": {
+        "safety_factor": 1.043,
+        "strong_safety_factor": 3.972,
+        "weak_safety_factor": 1.05,
+        "ratio_to_strong": 0.2627,
+        "hot_spot_stress_mpa": 38.33,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_b+": {
+        "safety_factor": 0.953,
+        "strong_safety_factor": 3.007,
+        "weak_safety_factor": 0.954,
+        "ratio_to_strong": 0.3169,
+        "hot_spot_stress_mpa": 41.98,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_b-": {
+        "safety_factor": 0.952,
+        "strong_safety_factor": 2.988,
+        "weak_safety_factor": 0.949,
+        "ratio_to_strong": 0.3186,
+        "hot_spot_stress_mpa": 42.01,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      }
+    },
+    "survives_all_loads": false,
+    "efficiency_vs_strong": 0.4262
+  },
+  "load_inference": {
+    "provided": false,
+    "score": 0.0
+  },
+  "diagnosis": {
+    "provided": false
+  },
+  "mendscore": 0.2822,
+  "summary": {
+    "mendscore": 0.2822,
+    "restore": 0.9998,
+    "reinforce": 0.2823,
+    "load_inference": 0.0
+  }
+}

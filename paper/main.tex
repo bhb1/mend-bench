@@ -1,0 +1,167 @@
+\documentclass{article}
+\usepackage{iclr2027_conference,times}   % official ICLR 2027 style (github.com/ICLR/Master-Template)
+\iclrfinalcopy  % shows author names, as the course report requires; comment out for an anonymous ICLR submission
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,url,hyperref,multirow,enumitem}
+\usepackage[font=small]{caption}
+\setlist{nosep,leftmargin=1.2em}
+\input{tables/macros.tex}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\providecommand{\degree}{\ensuremath{^\circ}}
+
+\title{Mend-Bench: Can Agents Repair a Broken Part?\\Scan-to-CAD Restoration, Load Inference\\and Reinforcement}
+
+\author{\todo{Author names and affiliations}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We introduce \textbf{Mend-Bench}, a benchmark in which an AI agent receives only noisy point-cloud scans of the pieces of a broken 3D-printed part and must (1) rebuild the intact part as a CAD solid, (2) infer how it was held and loaded from its features and fracture, and (3) design a stronger replacement that still fits. A verifier scores each stage automatically: geometric overlap and preserved mating features for restoration; supports, contacts, load location, direction, magnitude and consistency with the observed crack for load inference; and finite-element analysis (FEA) against hidden load cases, under fit and mass limits, for reinforcement. The benchmark has 15 parts: 10 parametric parts designed to make inference and reinforcement hard, and 5 designs that were 3D-printed for physical breaking, evaluated here with synthetic fractures. Evaluating frontier agents in their vendors' harnesses, we find that restoration is essentially solved (mean score \FableAllRest{} and \GptAllRest{}), while load inference remains hard (\FableAllLoads{} for Fable 5.2 in Claude Code, \GptAllLoads{} for GPT-6.2 Astra in Codex). Agents usually reproduce where the part cracked, but a crack is consistent with many loads, and they often choose the wrong one. We also find that the harness matters as much as the model: the same GPT model produced no valid reinforcement on the parts it completed inside a non-native harness, but passed most reinforcements in its own.
+\end{abstract}
+
+\section{Introduction}
+When a plastic bracket, hinge or clamp breaks, repairing it well takes three kinds of reasoning. One must recover the part's \emph{design intent} (true hole sizes, flat faces, right angles) rather than copying a damaged shape; one must work out \emph{why} it broke, meaning how it was mounted and which load cracked it; and one must change the design so the same load no longer breaks it, without breaking the fit with the parts around it. Engineers do this routinely in failure analysis and redesign, and consumer 3D printing has made it a common task for non-experts too.
+
+Language-model agents can now write and run code, drive CAD kernels through scripting APIs such as CadQuery~\citep{cadquery}, and call simulation tools. Whether they can carry out this full engineering loop is an open question: existing CAD benchmarks test generating shapes from text or recovering shapes from point clouds, but not inferring physics from evidence or designing against it.
+
+Mend-Bench tests the whole loop on one part at a time. The agent gets only what a person holding the broken pieces would have: one scan per piece, in arbitrary poses, plus the limits a replacement must meet. Nothing says how the part was used. Our contributions are:
+\begin{itemize}
+\item \textbf{A three-stage task and automatic verifier} (\S\ref{sec:env}, \S\ref{sec:methods}) that scores restoration, load inference and FEA-checked reinforcement, including hidden load cases and pose-ambiguity-aware scoring for symmetric parts.
+\item \textbf{A 15-part benchmark} built from parametric generators and from STEP files of parts designed for physical printing and breaking, with a reproducible fracture-and-scan simulator (\S\ref{sec:env}).
+\item \textbf{An evaluation of frontier agents in their vendors' harnesses} with oracle and heuristic baselines and an error analysis (\S\ref{sec:results}), showing where agents fail: choosing among loads consistent with a crack, and respecting tight fit limits.
+\end{itemize}
+
+\section{Related Work}
+\paragraph{CAD generation and reverse engineering.} Large CAD datasets such as ABC~\citep{koch2019abc} and the Fusion 360 Gallery~\citep{willis2021fusion} enabled learned generative models of CAD construction sequences~\citep{wu2021deepcad} and text-conditioned CAD generation~\citep{khan2024text2cad}. Reverse engineering from point clouds fits parametric surfaces or recovers B-rep structure~\citep{sharma2020parsenet,liu2024point2cad}. These works evaluate shape fidelity; Mend-Bench also requires recovering design intent from a damaged part and reasoning about function and loads.
+
+\paragraph{Agent benchmarks.} SWE-bench~\citep{jimenez2024swebench} established evaluating agents on real tasks with executable verification in a sandbox. We follow that model, packaging each task as a containerized environment run through the Harbor framework~\citep{harbor}, with a hidden verifier.
+
+\paragraph{Structural design.} Topology optimization~\citep{bendsoe2003topology} designs material layouts for \emph{known} loads. In Mend-Bench the loads are unknown and must be inferred first, and the design space is constrained by fixed mating features and keep-out zones; agents may use FEA but must decide what to analyze.
+
+\section{Environment \& Data}\label{sec:env}
+\paragraph{Task.} Each task is a Docker container with 8 CPUs, 6\,GB of memory and a 60-minute limit. Inputs (\texttt{/app/inputs}) are: one PLY point cloud per broken piece (40,000 points with normals, each in an independent random pose); a one-line context (``A 3D-printed (PLA) part. It broke in service. Nothing is recorded about how it was mounted or what loaded it.''); the limits for the replacement, stated relative to the part's own features (e.g.\ ``keep all eight small holes and both flat faces; stay inside the original's bounding box''); and PLA properties. Tools include CadQuery, Python and an FEA command (\texttt{run\_fea.py}) that reports the safety factor and where a brittle part would crack under a given load case. Agents write \texttt{restored.step}, \texttt{reinforced.step} and \texttt{loads.json} (supports, contact surfaces, load regions and force vectors, in the restored part's frame), and optionally a diagnosis.
+
+\paragraph{Parts.} Each part has a \emph{weak} design (the one that breaks; its CAD is the restoration ground truth) and a \emph{strong} reference design (the reinforcement target), plus a hidden load case. Figure~\ref{fig:task} shows one example.
+\begin{itemize}
+\item \textbf{Harder set (10 parametric parts):} clevis bracket, motor mount, pipe saddle, bellcrank, lifting lug, hinge leaf, bar clamp arm, shaft coupler, snap hook and tee plate. They feature torques (force couples), several simultaneous loads, one-directional contact supports, clamped bores, and layouts where which end is held and which is loaded only shows in the crack.
+\item \textbf{Printed designs (5 parts):} an L shelf bracket, a J wall hook, a flanged hub levered by a shaft, a crank arm and a 90\degree{} tube elbow. These were designed in CAD by the authors, then printed in weak and strong versions and broken by hand (Figure~\ref{fig:photo}). Here we evaluate them with synthetic fractures of their STEP models while scans of the real pieces are prepared. Their load cases were specified by the designers.
+\end{itemize}
+A further four parametric parts were used during development and are not part of the evaluation.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/printed_parts_photo.jpg}
+\caption{Printed parts after breaking: tube elbows, flanged hubs, crank arms and a wall hook, some broken and some intact. Several pieces split along their print layers, exposing the sparse internal infill, a failure mode the solid, isotropic FEA model does not capture.}
+\label{fig:photo}
+\end{figure}
+
+\paragraph{Synthetic fracture and scanning.} Each part's force is calibrated so FEA puts the weak design at a safety factor of about 1. The fracture starts at the element with the largest maximum principal stress; the crack plane is normal to the principal direction of the stress averaged within 3\,mm. The part is split along the local cross-section through that point, and the fracture faces receive matching rough relief (0.35\,mm). A virtual scanner then samples each piece from 10 random viewpoints with z-buffer occlusion, adds 0.05\,mm normal noise and 0.02\,mm jitter, and removes four 1.5\,mm patches of coverage.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/motor_mount.png}
+\caption{One task (motor mount). From left: the weak design that breaks, the strong reference design, and the two scan fragments the agent receives, each in an arbitrary pose. The agent must reconstruct the weak design, infer the hidden loads, and design a replacement.}
+\label{fig:task}
+\end{figure}
+
+\section{Methods}\label{sec:methods}
+Our system is the benchmark itself, meaning the generator, the verifier and the harness integration, together with the configuration of the agents evaluated on it.
+
+\paragraph{Verifier: alignment.} Agents may model the part in any pose, so the verifier first registers the agent's restored part to the ground truth: 24 principal-axis seeds, extra rotations about near-symmetric axes, trimmed point-to-point ICP~\citep{besl1992icp}, then point-to-plane ICP~\citep{chen1992pointtoplane}. For parts with a near-symmetric axis it restarts the fine fit every 15\degree{} about that axis and keeps the best untrimmed fit, because small asymmetric features (a keyway, a D-flat) carry the decisive signal and trimming discards them. The same transform maps the reinforced part and the loads into the ground-truth frame.
+
+\paragraph{Verifier: symmetric parts.} Several parts map onto themselves under a proper rotation (for example a bracket with identical legs, turned 180\degree). Registration cannot tell such poses apart, but the agent's loads can. The verifier detects the part's rigid self-symmetries (a pose counts as a symmetry if fewer than 1\% of surface samples lie more than 0.5\,mm off the surface), scores the agent's loads in every equivalent pose, and keeps the best-scoring pose for reinforcement too.
+
+\textbf{Verifier: scores.}
+\begin{itemize}
+\item \emph{Restore} $= 0.5\,\mathrm{IoU} + 0.5\,\mathrm{interface\ pass\ rate}$. IoU is computed by an exact solid boolean, cross-checked against a sampled estimate. An interface (hole, mating face) passes where points just inside and just outside it fall inside and outside the agent's solid.
+\item \emph{Reinforce} is gated: all interfaces kept, inside the envelope, outside keep-out zones, and within the mass cap (1.05--1.1$\times$ the reference). If all gates pass, it is the mean over one visible and four hidden load cases (the force tilted $\pm15\degree$ about two axes) of $\min(1, \mathrm{SF}/\mathrm{SF}_{\mathrm{ref}})$.
+\item \emph{Load inference} is the mean of six sub-scores: supports, contact surfaces, load location, direction (full within 15\degree, zero at 60\degree), magnitude (full within 2$\times$), and \emph{fracture consistency}, which runs FEA under the agent's loads and checks that the predicted crack is within 3\,mm and about 20\degree{} of the real one.
+\end{itemize}
+FEA uses Gmsh~\citep{geuzaine2009gmsh} meshes of quadratic tetrahedra and scikit-fem~\citep{gustafsson2020skfem}, with isotropic PLA ($E=3.5$\,GPa, $\nu=0.36$, 40\,MPa allowable) and stresses ignored within 2--2.5\,mm of loaded or fixed faces.
+
+\paragraph{Validation and baselines.} For every part, an \emph{oracle} (ground-truth CAD, loads and reference design) scores at least \input{tables/oracle_min.tex} on every stage. Two reinforcement baselines use the ground-truth restoration: \emph{no reinforcement} submits the weak part, and \emph{uniform thickening} scales every wall thickness by the largest factor that satisfies the limits. On the harder set they score \NoneHarder{} and \ThickHarder{}.
+
+\paragraph{Agents.} We evaluate each model in its vendor's agent harness, run through Harbor with the same task, limits and tools: Fable 5.2 in Claude Code and GPT-6.2 Astra in Codex, both at high reasoning effort and accessed through OpenRouter. Runs execute one at a time. A watcher ends runs that make no progress for 10 minutes, and a spend cap stops a job, after first copying the agent's outputs out of the container. We also ran GPT-6.2 Astra and Gemini 4 Neon inside Claude Code, and tried Gemini 4 Neon in Gemini CLI (\S\ref{sec:harness}).
+
+\section{Results}\label{sec:results}
+
+\begin{table}[t]
+\centering\small
+\caption{Per-part scores (one run per agent and part). ``None'' and ``Thicken'' are the no-reinforcement and uniform-thickening baselines' reinforce scores (uniform thickening applies only to parametric parts). A reinforce score of 0.00 means a limit was broken.}
+\label{tab:main}
+\resizebox{\linewidth}{!}{\input{tables/main_results.tex}}
+\end{table}
+
+\paragraph{Overall.} Table~\ref{tab:main} gives per-part results.
+\begin{itemize}
+\item \emph{Restoration} is near-perfect for both agents (means \FableAllRest{} and \GptAllRest{}).
+\item \emph{Reinforcement} averages \FableAllReinf{} (Fable) and \GptAllReinf{} (GPT), but this average hides a bimodal outcome. Where agents stayed within the limits, their parts usually met or exceeded the reference, some by a wide margin (up to 2.4$\times$ its worst-case safety factor at the same mass). Most losses are broken limits, which score zero: \FableHarderGate{} of 10 harder parts for Fable and \GptHarderGate{} for GPT. The rest are designs somewhat weaker than the reference. As a result, on the harder set the agents (\FableHarderReinf{} and \GptHarderReinf{}) clearly beat submitting the weak part (\NoneHarder{}) but fall \emph{below} uniform thickening (\ThickHarder{}), a baseline that cannot break a limit by construction. On parts where they kept within the limits, both agents match or beat thickening.
+\item \emph{Load inference} is the hardest stage: \FableHarderLoads{} vs.\ \GptHarderLoads{} on the harder set, and \FablePrintedLoads{} vs.\ \GptPrintedLoads{} on the printed designs (Figure~\ref{fig:loads}).
+\end{itemize}
+Fable cost about \$\FableAllCost{} for its \FableAllN{} scored parts and GPT \$\GptAllCost{} for \GptAllN{}; a run took 15--40 minutes. Both agents typically wrote a complete first set of outputs within minutes and spent the rest of the hour refining. Figure~\ref{fig:repairs} shows Fable's repairs of three printed designs next to the designers' own reinforcements.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\linewidth]{figures/printed_repairs.png}
+\caption{Weak design, the designer's strong version, and Fable's reinforced design for three printed parts (shelf bracket, wall hook, flanged hub), aligned to the original frame. Fable filled the bracket's side with a full gusset, rebuilt the hook's curl as a much deeper channel, and thickened the hub into a cone while keeping its keyway, bore and bolt holes exact.}
+\label{fig:repairs}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/loads_by_part.pdf}
+\caption{Load-inference score by part. The dashed line separates the harder set (left) from the printed designs (right). Neither agent dominates: GPT is ahead on multi-load parts (motor mount, clevis), Fable on the printed designs.}
+\label{fig:loads}
+\end{figure}
+
+\subsection{Error analysis}
+\paragraph{A crack is consistent with many loads.} Transcripts show both agents use the fracture as evidence. They locate the fracture surface in the scans, run FEA on candidate loads, and compare the predicted crack with the real one, typically making 4--26 FEA calls per part. Fable's loads reproduced the real crack (within 3\,mm and about 20\degree) on \FableCrackN{} of \FableRunN{} parts, but the force direction was also right on only \FableCrackDirN{} of these; for GPT the figures are \GptCrackN{} and \GptCrackDirN{} of \GptRunN{}. On the snap hook, Fable modelled a pull on the catch face instead of a push down the ramp: 109\degree{} off, yet its predicted crack matched to 0.0\,mm. Agents often state the ambiguity themselves (``the fracture fixes the load axis but not its sign'') and then choose by judgement about the part's function. That works for brackets and hooks and fails for torques and simultaneous loads. The shaft coupler (pure torque through three bolts) scored 0.37--0.41 for both agents, and Fable modelled the motor mount's weight plus two couples as a single push (0.33).
+
+\paragraph{Hairline limit violations.} Every zero reinforce score is a gate failure, and most are small: 0.4\,mm wider than the original (Fable, pipe saddle), 1.1\,mm$^3$ inside the space kept clear for a shackle (Fable, lifting lug), slightly outside the envelope (GPT, snap hook), or material in the space a snap hook must flex into (Fable). Agents check strength with FEA, but they rarely check the stated limits as carefully before submitting.
+
+\paragraph{Supports beyond bolts.} The most commonly missed sub-score is \emph{contact}: one-directional supports such as a leaf bearing on a door frame, a plate resting on extrusions, or the second link of a bellcrank. Agents model bolted holes as fixed and rarely add the surfaces a loaded part presses against.
+
+\subsection{Harness and infrastructure effects}\label{sec:harness}
+Table~\ref{tab:harness} compares harnesses. Inside Claude Code, GPT-6.2 Astra and Gemini 4 Neon never produced a reinforced part that passed the limits. Their runs frequently stalled after reading images, and caching was poor through the translation layer, which made them two to three times as expensive per part as Fable. In Codex, the same GPT model passed the bellcrank pilot that it had failed in Claude Code, at less than half the cost, and over all parts it matched Fable. Gemini CLI could not run through OpenRouter's emulation of Google's API, because a streamed response broke the client's parser. Model comparisons therefore depend strongly on the harness, and pairing each model with its own vendor's harness is the fairest setup we found.
+
+Infrastructure also mattered. Running several trials at once triggered API rate limits that Codex does not retry for long. Verifying bulky parts peaked at 8.4--9.5\,GB of memory in the direct FEA solver, more than the 6\,GB container, so five verifications had to be re-scored outside Docker. Two verifier errors surfaced during evaluation and were fixed: an ICP local minimum on a keyed hub, and the pose ambiguity of symmetric parts, which had scored one correct answer as 0.19 instead of 1.0. Both affect scores silently, which argues for auditing verifiers against agent outputs, not only against oracles.
+
+\begin{table}[t]
+\centering\small
+\caption{Mean scores by agent and harness over the parts each was run on. Costs marked $\approx$ are estimated from token counts because the harness recorded none.}
+\label{tab:harness}
+\input{tables/summary.tex}
+\end{table}
+
+\section{Discussion \& Conclusion}
+Mend-Bench shows that current agents can rebuild a broken part's CAD from scans almost perfectly, and often design a far stronger replacement. They struggle to work out \emph{why} the part broke, and to respect tight fit limits. The central difficulty is that a fracture underdetermines the load: agents find load cases that reproduce the crack, but often not the true one. Real failure analysis uses richer evidence, such as witness marks where bolts bore, fracture-surface texture showing where a crack started, and permanent deformation. Adding these to the scans, or using real broken parts as our printed designs will provide, is a natural next step.
+
+\paragraph{Limitations.} We ran one trial per agent and part, so per-part differences of about 0.1 are within run-to-run variation. FEA treats prints as solid and isotropic, while real prints have sparse infill and are weaker across layers; several of our physical breaks ran along print layers (Figure~\ref{fig:photo}). Reinforcement is capped at matching the reference, so it saturates for strong agents; a stronger target or an uncapped strength-per-mass score would separate them better. Fractures are synthetic, and the physical scans are still pending.
+
+\section*{Safety \& Ethical Considerations}
+\paragraph{Physical safety.} Agents' reinforced designs are checked only by linear FEA under simplified assumptions (isotropic, defect-free PLA). A replacement that ``passes'' here is not certified for use, and parts that carry people or critical loads must not be designed or printed on the strength of these scores. We state this in the repository, and the benchmark's outputs are design suggestions, not validated parts.
+
+\paragraph{Agent permissions.} Agents run in isolated containers with no access to the host, other tasks or the hidden verifier, and with time and spend limits. They can execute arbitrary code inside the container; the network access they need for their model API is the only external connection.
+
+\paragraph{Data.} All parts are original designs, by the authors or generated programmatically; no third-party CAD models or personal data are used. The physical parts were printed and broken by the authors.
+
+\paragraph{Dual use and impact.} The capability measured here, inferring loads and strengthening mechanical parts, is broadly beneficial: repair instead of replacement, and accessible engineering for non-experts. It could also be applied to designing harmful devices. We see the marginal risk as low, since this is standard engineering knowledge, but we do not release tooling that automates fabrication.
+
+\paragraph{Compute and environment.} The evaluation used roughly 40 agent runs at about \$2--10 each through commercial APIs, plus local CPU for FEA. We report costs to make this footprint visible.
+
+\section*{Reproducibility Statement}
+All code, task files and agent outputs are in the accompanying repository \todo{repository URL}. Its README gives a quick start that builds one task and scores the oracle on it in a few minutes. Every table and figure in Section~\ref{sec:results} is regenerated from the stored score files by \texttt{paper/make\_tables.py}. Each part's fracture and scan are deterministic given its seed, and \texttt{scripts/run\_vendor.sh} reruns any agent evaluation (this requires an OpenRouter API key and incurs API costs).
+
+\section*{Acknowledgments}
+\todo{Acknowledgments, if any.}
+
+\section*{Authorship Statement}
+\todo{Describe each author's contributions (e.g., part design and printing; benchmark and verifier implementation; experiments; writing), and state whether anyone outside the class contributed.}
+
+\section*{AI-Use Disclosure Statement (AI Use Statement)}
+\todo{Review and edit this draft so it accurately reflects your use.} We used Claude Code (Anthropic), an agentic coding assistant, extensively in this project: to implement the benchmark generator, fracture and scan simulator and verifier; to diagnose and fix verifier errors; to orchestrate and monitor the agent evaluations; to produce figures, technical drawings and the results dashboard; and to draft this paper. The authors designed the printed parts and specified their load cases, directed the work, and reviewed the code, results and text. AI models are also the \emph{subject} of the evaluation (Fable 5.2, GPT-6.2 Astra, Gemini 4 Neon). \todo{State how you reviewed AI-assisted work, e.g.\ which code you tested and how you checked the results and text.} We take responsibility for the final content of this work, including text, claims and artifacts produced with the aid of generative AI.
+
+\bibliographystyle{iclr2027_conference}
+\bibliography{references}
+
+\end{document}

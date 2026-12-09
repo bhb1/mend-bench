@@ -1,0 +1,105 @@
+{
+ "load_cases": [
+  {
+   "name": "service",
+   "fixed": [
+    {
+     "kind": "cylinder",
+     "center": [
+      0,
+      22,
+      2
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "radius": 2.75,
+     "half_length": 2.2
+    },
+    {
+     "kind": "cylinder",
+     "center": [
+      0,
+      -22,
+      2
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "radius": 2.75,
+     "half_length": 2.2
+    }
+   ],
+   "load": [
+    {
+     "kind": "cylinder",
+     "center": [
+      0,
+      0,
+      30
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 4.0,
+     "half_length": 9.5
+    }
+   ],
+   "force": [
+    -150.0,
+    0,
+    0
+   ],
+   "rollers": [
+    [
+     {
+      "kind": "box",
+      "lo": [
+       -15.1,
+       -28.1,
+       -0.1
+      ],
+      "hi": [
+       15.1,
+       28.1,
+       0.1
+      ]
+     },
+     2
+    ]
+   ],
+   "extra_loads": [
+    {
+     "load": [
+      {
+       "kind": "cylinder",
+       "center": [
+        -7.5,
+        0,
+        30
+       ],
+       "axis": [
+        1,
+        0,
+        0
+       ],
+       "radius": 4.0,
+       "half_length": 1.8
+      }
+     ],
+     "force": [
+      -15.0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

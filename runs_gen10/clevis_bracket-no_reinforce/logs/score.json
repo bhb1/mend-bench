@@ -1,0 +1,177 @@
+{
+  "part_id": "clevis_bracket",
+  "restore": {
+    "valid": true,
+    "reason": "ok",
+    "score": 0.9994,
+    "iou": 0.9988,
+    "chamfer_mm": 0.3958,
+    "fracture_zone_chamfer_mm": 0.3937,
+    "interfaces": {
+      "per_interface": {
+        "bolt_left": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "bolt_right": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "pin_bore": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "ear_inner_a": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "ear_inner_b": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "base_face": {
+          "pass_rate": 1.0,
+          "ok": true
+        }
+      },
+      "all_ok": true,
+      "mean_pass_rate": 1.0
+    },
+    "volume_ratio": 1.0,
+    "alignment_rms_mm": 0.3852
+  },
+  "reinforce": {
+    "valid": true,
+    "reason": "ok",
+    "alignment": "restored_frame",
+    "interfaces": {
+      "per_interface": {
+        "bolt_left": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "bolt_right": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "pin_bore": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "ear_inner_a": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "ear_inner_b": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "base_face": {
+          "pass_rate": 1.0,
+          "ok": true
+        }
+      },
+      "all_ok": true,
+      "mean_pass_rate": 1.0
+    },
+    "constraints": {
+      "envelope_ok": true,
+      "bbox": [
+        [
+          -27.996,
+          -15.001,
+          -0.006
+        ],
+        [
+          28.007,
+          15.006,
+          40.013
+        ]
+      ],
+      "keepouts_ok": true,
+      "keepout_intrusion_mm3": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_ok": true,
+      "mass_g": 12.761,
+      "mass_cap_g": 20.04
+    },
+    "gates": {
+      "interfaces_ok": true,
+      "envelope_ok": true,
+      "keepouts_ok": true,
+      "mass_ok": true
+    },
+    "score": 0.3392,
+    "fea": {
+      "service": {
+        "safety_factor": 1.018,
+        "strong_safety_factor": 2.999,
+        "weak_safety_factor": 1.024,
+        "ratio_to_strong": 0.3393,
+        "hot_spot_stress_mpa": 39.31,
+        "hidden": false,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_a+": {
+        "safety_factor": 1.217,
+        "strong_safety_factor": 3.693,
+        "weak_safety_factor": 1.214,
+        "ratio_to_strong": 0.3296,
+        "hot_spot_stress_mpa": 32.86,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_a-": {
+        "safety_factor": 0.916,
+        "strong_safety_factor": 2.638,
+        "weak_safety_factor": 0.911,
+        "ratio_to_strong": 0.3472,
+        "hot_spot_stress_mpa": 43.68,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_b+": {
+        "safety_factor": 0.611,
+        "strong_safety_factor": 1.762,
+        "weak_safety_factor": 0.606,
+        "ratio_to_strong": 0.347,
+        "hot_spot_stress_mpa": 65.41,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_b-": {
+        "safety_factor": 1.952,
+        "strong_safety_factor": 5.863,
+        "weak_safety_factor": 1.931,
+        "ratio_to_strong": 0.3329,
+        "hot_spot_stress_mpa": 20.49,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      }
+    },
+    "survives_all_loads": false,
+    "efficiency_vs_strong": 0.5185
+  },
+  "load_inference": {
+    "provided": false,
+    "score": 0.0
+  },
+  "diagnosis": {
+    "provided": false
+  },
+  "mendscore": 0.339,
+  "summary": {
+    "mendscore": 0.339,
+    "restore": 0.9994,
+    "reinforce": 0.3392,
+    "load_inference": 0.0
+  }
+}

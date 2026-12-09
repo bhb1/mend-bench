@@ -1,0 +1,143 @@
+{
+  "load_cases": [
+    {
+      "name": "service",
+      "fixed": [
+        {
+          "kind": "cylinder",
+          "center": [
+            -19.0,
+            -8.0,
+            3
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 2.75,
+          "half_length": 4.0,
+          "tol": 0.4,
+          "lo": null,
+          "hi": null,
+          "frame": null,
+          "half": null
+        },
+        {
+          "kind": "cylinder",
+          "center": [
+            -19.0,
+            8.0,
+            3
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 2.75,
+          "half_length": 4.0,
+          "tol": 0.4,
+          "lo": null,
+          "hi": null,
+          "frame": null,
+          "half": null
+        },
+        {
+          "kind": "cylinder",
+          "center": [
+            19.0,
+            -8.0,
+            3
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 2.75,
+          "half_length": 4.0,
+          "tol": 0.4,
+          "lo": null,
+          "hi": null,
+          "frame": null,
+          "half": null
+        },
+        {
+          "kind": "cylinder",
+          "center": [
+            19.0,
+            8.0,
+            3
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 2.75,
+          "half_length": 4.0,
+          "tol": 0.4,
+          "lo": null,
+          "hi": null,
+          "frame": null,
+          "half": null
+        }
+      ],
+      "load": [
+        {
+          "kind": "cylinder",
+          "center": [
+            0,
+            0,
+            32.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "radius": 5.0,
+          "half_length": 6.0,
+          "tol": 0.4,
+          "lo": null,
+          "hi": null,
+          "frame": null,
+          "half": null
+        }
+      ],
+      "force": [
+        -192.47439743460214,
+        80.23390398178142,
+        229.3820546250929
+      ],
+      "hidden": false,
+      "rollers": [
+        [
+          {
+            "kind": "box",
+            "center": null,
+            "axis": null,
+            "radius": null,
+            "half_length": null,
+            "tol": 0.4,
+            "lo": [
+              -26.0,
+              -13.0,
+              -0.3
+            ],
+            "hi": [
+              26.0,
+              13.0,
+              0.3
+            ],
+            "frame": null,
+            "half": null
+          },
+          2
+        ]
+      ],
+      "extra_loads": []
+    }
+  ]
+}

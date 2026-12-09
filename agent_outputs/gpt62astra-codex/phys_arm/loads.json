@@ -1,0 +1,137 @@
+{
+  "load_cases": [
+    {
+      "name": "service",
+      "fixed": [
+        {
+          "kind": "cylinder",
+          "center": [
+            -5,
+            -5,
+            2.5
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 1.75,
+          "half_length": 2.55
+        },
+        {
+          "kind": "cylinder",
+          "center": [
+            -5,
+            5,
+            2.5
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 1.75,
+          "half_length": 2.55
+        },
+        {
+          "kind": "cylinder",
+          "center": [
+            5,
+            -5,
+            2.5
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 1.75,
+          "half_length": 2.55
+        },
+        {
+          "kind": "cylinder",
+          "center": [
+            5,
+            5,
+            2.5
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 1.75,
+          "half_length": 2.55
+        }
+      ],
+      "load": [
+        {
+          "kind": "cylinder",
+          "center": [
+            42.5,
+            -7.5,
+            2.5
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 1.75,
+          "half_length": 2.55
+        },
+        {
+          "kind": "cylinder",
+          "center": [
+            42.5,
+            7.5,
+            2.5
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 1.75,
+          "half_length": 2.55
+        },
+        {
+          "kind": "cylinder",
+          "center": [
+            57.5,
+            -7.5,
+            2.5
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 1.75,
+          "half_length": 2.55
+        },
+        {
+          "kind": "cylinder",
+          "center": [
+            57.5,
+            7.5,
+            2.5
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 1.75,
+          "half_length": 2.55
+        }
+      ],
+      "force": [
+        0,
+        -24,
+        70
+      ],
+      "rollers": []
+    }
+  ]
+}

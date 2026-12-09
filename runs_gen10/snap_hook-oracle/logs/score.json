@@ -1,0 +1,182 @@
+{
+  "part_id": "snap_hook",
+  "restore": {
+    "valid": true,
+    "reason": "ok",
+    "score": 0.9852,
+    "iou": 0.9992,
+    "chamfer_mm": 0.1563,
+    "fracture_zone_chamfer_mm": 0.1579,
+    "interfaces": {
+      "per_interface": {
+        "screw": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "panel_face": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "catch_face": {
+          "pass_rate": 0.9133333333333333,
+          "ok": true
+        }
+      },
+      "all_ok": true,
+      "mean_pass_rate": 0.971111111111111
+    },
+    "volume_ratio": 1.0,
+    "alignment_rms_mm": 0.1521
+  },
+  "reinforce": {
+    "valid": true,
+    "reason": "ok",
+    "alignment": "restored_frame",
+    "interfaces": {
+      "per_interface": {
+        "screw": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "panel_face": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "catch_face": {
+          "pass_rate": 0.9133333333333333,
+          "ok": true
+        }
+      },
+      "all_ok": true,
+      "mean_pass_rate": 0.971111111111111
+    },
+    "constraints": {
+      "envelope_ok": true,
+      "bbox": [
+        [
+          -10.004,
+          -5.0,
+          -4.001
+        ],
+        [
+          27.499,
+          5.002,
+          5.001
+        ]
+      ],
+      "keepouts_ok": true,
+      "keepout_intrusion_mm3": [
+        0.0,
+        0.0
+      ],
+      "mass_ok": true,
+      "mass_g": 1.31,
+      "mass_cap_g": 1.38
+    },
+    "gates": {
+      "interfaces_ok": true,
+      "envelope_ok": true,
+      "keepouts_ok": true,
+      "mass_ok": true
+    },
+    "score": 0.9945,
+    "fea": {
+      "service": {
+        "safety_factor": 1.974,
+        "strong_safety_factor": 1.982,
+        "weak_safety_factor": 1.025,
+        "ratio_to_strong": 0.9959,
+        "hot_spot_stress_mpa": 20.27,
+        "hidden": false,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_a+": {
+        "safety_factor": 1.875,
+        "strong_safety_factor": 1.883,
+        "weak_safety_factor": 0.967,
+        "ratio_to_strong": 0.9957,
+        "hot_spot_stress_mpa": 21.33,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_a-": {
+        "safety_factor": 2.245,
+        "strong_safety_factor": 2.254,
+        "weak_safety_factor": 1.173,
+        "ratio_to_strong": 0.9962,
+        "hot_spot_stress_mpa": 17.82,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_b+": {
+        "safety_factor": 1.937,
+        "strong_safety_factor": 1.954,
+        "weak_safety_factor": 1.031,
+        "ratio_to_strong": 0.991,
+        "hot_spot_stress_mpa": 20.66,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_b-": {
+        "safety_factor": 1.935,
+        "strong_safety_factor": 1.947,
+        "weak_safety_factor": 1.035,
+        "ratio_to_strong": 0.9938,
+        "hot_spot_stress_mpa": 20.67,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      }
+    },
+    "survives_all_loads": true,
+    "efficiency_vs_strong": 0.9959
+  },
+  "load_inference": {
+    "provided": true,
+    "score": 1.0,
+    "supports": {
+      "score": 1.0,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    "contact": {
+      "score": 1.0,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    "load_location": {
+      "score": 1.0,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    "direction": {
+      "score": 1.0,
+      "angle_deg": 0.0
+    },
+    "magnitude": {
+      "score": 1.0,
+      "ratio_to_true": 1.0
+    },
+    "fracture_consistency": {
+      "score": 1.0,
+      "predicted_vs_actual_break_mm": 0.0,
+      "crack_plane_angle_deg": 8.7,
+      "weak_part_safety_factor_under_inferred_load": 1.02,
+      "fea_error": ""
+    }
+  },
+  "diagnosis": {
+    "provided": false
+  },
+  "mendscore": 0.9798,
+  "summary": {
+    "mendscore": 0.9798,
+    "restore": 0.9852,
+    "reinforce": 0.9945,
+    "load_inference": 1.0
+  }
+}

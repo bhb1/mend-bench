@@ -1,0 +1,59 @@
+{
+  "load_cases": [
+    {
+      "name": "bent_closed",
+      "fixed": [
+        {
+          "kind": "cylinder",
+          "center": [
+            37.25,
+            0,
+            0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "radius": 10.0,
+          "half_length": 12.25,
+          "tol": 0.4,
+          "lo": null,
+          "hi": null,
+          "frame": null,
+          "half": null
+        }
+      ],
+      "load": [
+        {
+          "kind": "cylinder",
+          "center": [
+            0,
+            0,
+            37.25
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 10.0,
+          "half_length": 12.25,
+          "tol": 0.4,
+          "lo": null,
+          "hi": null,
+          "frame": null,
+          "half": null
+        }
+      ],
+      "force": [
+        1550.0,
+        0.0,
+        0.0
+      ],
+      "hidden": false,
+      "rollers": [],
+      "extra_loads": []
+    }
+  ]
+}

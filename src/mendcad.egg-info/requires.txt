@@ -1,0 +1,11 @@
+cadquery>=2.4
+trimesh>=4.0
+numpy
+scipy
+gmsh>=4.11
+scikit-fem>=9.0
+rtree
+matplotlib
+
+[dev]
+pytest

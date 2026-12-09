@@ -1,0 +1,8 @@
+{
+ "failure_location": [
+  0.0,
+  -5.3,
+  4.0
+ ],
+ "cause": "Flange bolted through its three holes; a lateral (radial) shaft load in the D-bore, directed toward the single bolt, levers the hub over. The hub lifts on the side between the other two bolts, putting the sharp hub-to-flange junction and the thin 4 mm flange there in tension/bending; the brittle PLA cracked along a chord beside the hub (plane normal ~[-0.10,0.97,0.24] through ~[0,-5,3])."
+}

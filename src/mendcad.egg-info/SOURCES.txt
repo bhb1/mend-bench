@@ -1,0 +1,14 @@
+pyproject.toml
+src/mendcad/__init__.py
+src/mendcad/geometry.py
+src/mendcad/interfaces.py
+src/mendcad/spec.py
+src/mendcad.egg-info/PKG-INFO
+src/mendcad.egg-info/SOURCES.txt
+src/mendcad.egg-info/dependency_links.txt
+src/mendcad.egg-info/entry_points.txt
+src/mendcad.egg-info/requires.txt
+src/mendcad.egg-info/top_level.txt
+src/mendcad/parts/__init__.py
+src/mendcad/parts/base.py
+src/mendcad/parts/l_bracket.py

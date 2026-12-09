@@ -1,0 +1,179 @@
+{
+  "load_cases": [
+    {
+      "name": "crank",
+      "fixed": [
+        {
+          "kind": "cylinder",
+          "center": [
+            -5,
+            2.5,
+            -5
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "radius": 1.75,
+          "half_length": 3.0,
+          "tol": 0.4,
+          "lo": null,
+          "hi": null,
+          "frame": null,
+          "half": null
+        },
+        {
+          "kind": "cylinder",
+          "center": [
+            -5,
+            2.5,
+            5
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "radius": 1.75,
+          "half_length": 3.0,
+          "tol": 0.4,
+          "lo": null,
+          "hi": null,
+          "frame": null,
+          "half": null
+        },
+        {
+          "kind": "cylinder",
+          "center": [
+            5,
+            2.5,
+            -5
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "radius": 1.75,
+          "half_length": 3.0,
+          "tol": 0.4,
+          "lo": null,
+          "hi": null,
+          "frame": null,
+          "half": null
+        },
+        {
+          "kind": "cylinder",
+          "center": [
+            5,
+            2.5,
+            5
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "radius": 1.75,
+          "half_length": 3.0,
+          "tol": 0.4,
+          "lo": null,
+          "hi": null,
+          "frame": null,
+          "half": null
+        }
+      ],
+      "load": [
+        {
+          "kind": "cylinder",
+          "center": [
+            42.5,
+            2.5,
+            -7.5
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "radius": 1.75,
+          "half_length": 3.0,
+          "tol": 0.4,
+          "lo": null,
+          "hi": null,
+          "frame": null,
+          "half": null
+        },
+        {
+          "kind": "cylinder",
+          "center": [
+            42.5,
+            2.5,
+            7.5
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "radius": 1.75,
+          "half_length": 3.0,
+          "tol": 0.4,
+          "lo": null,
+          "hi": null,
+          "frame": null,
+          "half": null
+        },
+        {
+          "kind": "cylinder",
+          "center": [
+            57.5,
+            2.5,
+            -7.5
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "radius": 1.75,
+          "half_length": 3.0,
+          "tol": 0.4,
+          "lo": null,
+          "hi": null,
+          "frame": null,
+          "half": null
+        },
+        {
+          "kind": "cylinder",
+          "center": [
+            57.5,
+            2.5,
+            7.5
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "radius": 1.75,
+          "half_length": 3.0,
+          "tol": 0.4,
+          "lo": null,
+          "hi": null,
+          "frame": null,
+          "half": null
+        }
+      ],
+      "force": [
+        0.0,
+        0.0,
+        -190.0
+      ],
+      "hidden": false,
+      "rollers": [],
+      "extra_loads": []
+    }
+  ]
+}

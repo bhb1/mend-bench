@@ -1,0 +1,15 @@
+Metadata-Version: 2.4
+Name: mendcad
+Version: 0.1.0
+Summary: MendCAD: benchmark for restoring and reinforcing broken parts from 3D scans
+Requires-Python: >=3.10
+Requires-Dist: cadquery>=2.4
+Requires-Dist: trimesh>=4.0
+Requires-Dist: numpy
+Requires-Dist: scipy
+Requires-Dist: gmsh>=4.11
+Requires-Dist: scikit-fem>=9.0
+Requires-Dist: rtree
+Requires-Dist: matplotlib
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"

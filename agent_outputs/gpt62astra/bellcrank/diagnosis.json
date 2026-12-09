@@ -1,0 +1,8 @@
+{
+  "failure_location": [
+    7.7,
+    3.4,
+    3.0
+  ],
+  "cause": "The fracture crosses the 7 mm web at the long-arm/pivot junction. Its measured plane is x ≈ 7.26 + 0.138y − 0.016(z−3) mm. A force toward −Y on the long-arm pin bends the web, putting its +Y flank in tension at the abrupt transition to the pivot boss. This predicts the observed location and plane. The pivot bore and a reacting short-arm link are the inferred restraints; the fracture alone does not establish how tightly the short link was held. No out-of-plane bearing face is needed for this load."
+}

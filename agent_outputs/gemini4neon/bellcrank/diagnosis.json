@@ -1,0 +1,8 @@
+{
+  "failure_location": [
+    3.1,
+    7.81,
+    3.0
+  ],
+  "cause": "In-plane bending overload on the 32 mm long arm (7.0 mm wide) due to a lateral -X force at the (0, 32) pin hole while restrained at the central 8 mm pivot hole (0, 0) and short-arm 5 mm hole (26, 0). The sharp unfilleted re-entrant corner at (+3.5, 7.19) where the long arm meets the 16 mm central boss created a severe tensile stress concentration, initiating brittle fracture across the arm root along a plane with normal [-0.13, 0.99, 0.0]."
+}

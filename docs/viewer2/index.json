@@ -1,0 +1,249 @@
+{
+ "bar_clamp_arm": {
+  "label": "Bar clamp arm",
+  "group": "harder",
+  "scores": {
+   "restore": 0.9992,
+   "reinforce": 1.0,
+   "loads": 0.9658,
+   "reason": "ok",
+   "direction_deg": 24.23,
+   "sub": {
+    "supports": 1.0,
+    "contact": 1.0,
+    "load_location": 1.0,
+    "direction": 0.7949,
+    "magnitude": 1.0,
+    "fracture_consistency": 1.0
+   }
+  }
+ },
+ "bellcrank": {
+  "label": "Bellcrank",
+  "group": "harder",
+  "scores": {
+   "restore": 0.9998,
+   "reinforce": 1.0,
+   "loads": 0.8333,
+   "reason": "ok",
+   "direction_deg": 0.0,
+   "sub": {
+    "supports": 1.0,
+    "contact": 0.0,
+    "load_location": 1.0,
+    "direction": 1.0,
+    "magnitude": 1.0,
+    "fracture_consistency": 1.0
+   }
+  }
+ },
+ "clevis_bracket": {
+  "label": "Clevis bracket",
+  "group": "harder",
+  "scores": {
+   "restore": 0.9996,
+   "reinforce": 1.0,
+   "loads": 0.6218,
+   "reason": "ok",
+   "direction_deg": 77.62,
+   "sub": {
+    "supports": 1.0,
+    "contact": 1.0,
+    "load_location": 1.0,
+    "direction": 0.0,
+    "magnitude": 0.6781,
+    "fracture_consistency": 0.0528
+   }
+  }
+ },
+ "hinge_leaf": {
+  "label": "Hinge leaf",
+  "group": "harder",
+  "scores": {
+   "restore": 0.9962,
+   "reinforce": 1.0,
+   "loads": 0.5351,
+   "reason": "ok",
+   "direction_deg": 11.34,
+   "sub": {
+    "supports": 1.0,
+    "contact": 0.0,
+    "load_location": 0.5331,
+    "direction": 1.0,
+    "magnitude": 0.6775,
+    "fracture_consistency": 0.0
+   }
+  }
+ },
+ "lifting_lug": {
+  "label": "Lifting lug",
+  "group": "harder",
+  "scores": {
+   "restore": 0.9996,
+   "reinforce": 0.0,
+   "loads": 0.6659,
+   "reason": "gate(s) failed: ['keepouts_ok']",
+   "direction_deg": 75.0,
+   "sub": {
+    "supports": 1.0,
+    "contact": 1.0,
+    "load_location": 1.0,
+    "direction": 0.0,
+    "magnitude": 0.9527,
+    "fracture_consistency": 0.0429
+   }
+  }
+ },
+ "motor_mount": {
+  "label": "Motor mount",
+  "group": "harder",
+  "scores": {
+   "restore": 0.9995,
+   "reinforce": 0.8483,
+   "loads": 0.3333,
+   "reason": "ok",
+   "direction_deg": 90.0,
+   "sub": {
+    "supports": 1.0,
+    "contact": 1.0,
+    "load_location": 0.0,
+    "direction": 0.0,
+    "magnitude": 0.0,
+    "fracture_consistency": 0.0
+   }
+  }
+ },
+ "phys_bracket": {
+  "label": "L shelf bracket",
+  "group": "printed",
+  "scores": {
+   "restore": 0.9973,
+   "reinforce": 1.0,
+   "loads": 1.0,
+   "reason": "ok",
+   "direction_deg": 8.54,
+   "sub": {
+    "supports": 1.0,
+    "contact": 1.0,
+    "load_location": 1.0,
+    "direction": 1.0,
+    "magnitude": 1.0,
+    "fracture_consistency": 1.0
+   }
+  }
+ },
+ "phys_flange": {
+  "label": "Flanged hub",
+  "group": "printed",
+  "scores": {
+   "restore": 0.9964,
+   "reinforce": 1.0,
+   "loads": 1.0,
+   "reason": "ok",
+   "direction_deg": 0.04,
+   "sub": {
+    "supports": 1.0,
+    "contact": 1.0,
+    "load_location": 1.0,
+    "direction": 1.0,
+    "magnitude": 1.0,
+    "fracture_consistency": 1.0
+   }
+  }
+ },
+ "phys_hook": {
+  "label": "J wall hook",
+  "group": "printed",
+  "scores": {
+   "restore": 0.9888,
+   "reinforce": 0.8688,
+   "loads": 1.0,
+   "reason": "ok",
+   "direction_deg": 0.01,
+   "sub": {
+    "supports": 1.0,
+    "contact": 1.0,
+    "load_location": 1.0,
+    "direction": 1.0,
+    "magnitude": 1.0,
+    "fracture_consistency": 1.0
+   }
+  }
+ },
+ "pipe_saddle": {
+  "label": "Pipe saddle",
+  "group": "harder",
+  "scores": {
+   "restore": 0.9994,
+   "reinforce": 0.0,
+   "loads": 0.8473,
+   "reason": "gate(s) failed: ['envelope_ok']",
+   "direction_deg": 51.44,
+   "sub": {
+    "supports": 1.0,
+    "contact": 1.0,
+    "load_location": 1.0,
+    "direction": 0.1902,
+    "magnitude": 1.0,
+    "fracture_consistency": 0.8935
+   }
+  }
+ },
+ "shaft_coupler": {
+  "label": "Shaft coupler",
+  "group": "harder",
+  "scores": {
+   "restore": 0.9985,
+   "reinforce": 1.0,
+   "loads": 0.3678,
+   "reason": "ok",
+   "direction_deg": 90.02,
+   "sub": {
+    "supports": 0.2127,
+    "contact": 1.0,
+    "load_location": 0.0,
+    "direction": 0.0,
+    "magnitude": 0.6167,
+    "fracture_consistency": 0.3772
+   }
+  }
+ },
+ "snap_hook": {
+  "label": "Snap hook",
+  "group": "harder",
+  "scores": {
+   "restore": 0.9851,
+   "reinforce": 0.0,
+   "loads": 0.6667,
+   "reason": "gate(s) failed: ['keepouts_ok']",
+   "direction_deg": 109.29,
+   "sub": {
+    "supports": 1.0,
+    "contact": 1.0,
+    "load_location": 1.0,
+    "direction": 0.0,
+    "magnitude": 0.0,
+    "fracture_consistency": 1.0
+   }
+  }
+ },
+ "tee_plate": {
+  "label": "Tee plate",
+  "group": "harder",
+  "scores": {
+   "restore": 0.9994,
+   "reinforce": 1.0,
+   "loads": 0.8333,
+   "reason": "ok",
+   "direction_deg": 1.47,
+   "sub": {
+    "supports": 1.0,
+    "contact": 0.0,
+    "load_location": 1.0,
+    "direction": 1.0,
+    "magnitude": 1.0,
+    "fracture_consistency": 1.0
+   }
+  }
+ }
+}

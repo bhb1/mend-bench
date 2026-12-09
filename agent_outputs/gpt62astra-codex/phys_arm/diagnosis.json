@@ -1,0 +1,8 @@
+{
+  "failure_location": [
+    16.75,
+    6.8,
+    0.0
+  ],
+  "cause": "The large bolt pad acted as a cantilever on the smaller mounting pattern. A predominantly through-thickness force bent the narrow web, developing longitudinal tensile stress on its lower face. The inferred lateral component shifts peak tension toward the positive-y edge of the measured fracture."
+}

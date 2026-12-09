@@ -1,0 +1,103 @@
+{
+  "load_cases": [
+    {
+      "name": "hanging",
+      "fixed": [
+        {
+          "kind": "cylinder",
+          "center": [
+            0,
+            -6,
+            2.0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 2.25,
+          "half_length": 3.0,
+          "tol": 0.4,
+          "lo": null,
+          "hi": null,
+          "frame": null,
+          "half": null
+        },
+        {
+          "kind": "cylinder",
+          "center": [
+            15,
+            -6,
+            2.0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 2.25,
+          "half_length": 3.0,
+          "tol": 0.4,
+          "lo": null,
+          "hi": null,
+          "frame": null,
+          "half": null
+        }
+      ],
+      "load": [
+        {
+          "kind": "box",
+          "center": null,
+          "axis": null,
+          "radius": null,
+          "half_length": null,
+          "tol": 0.4,
+          "lo": [
+            -1,
+            -43,
+            6
+          ],
+          "hi": [
+            16,
+            -41.5,
+            17
+          ],
+          "frame": null,
+          "half": null
+        }
+      ],
+      "force": [
+        0.0,
+        -100.0,
+        0.0
+      ],
+      "hidden": false,
+      "rollers": [
+        [
+          {
+            "kind": "box",
+            "center": null,
+            "axis": null,
+            "radius": null,
+            "half_length": null,
+            "tol": 0.4,
+            "lo": [
+              -6,
+              -36,
+              -0.3
+            ],
+            "hi": [
+              21,
+              -15,
+              0.3
+            ],
+            "frame": null,
+            "half": null
+          },
+          2
+        ]
+      ],
+      "extra_loads": []
+    }
+  ]
+}

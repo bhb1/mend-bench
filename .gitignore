@@ -1,0 +1,27 @@
+# secrets and local environments
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# Harbor job logs and transcripts (large; results are kept in agent_outputs/ and docs/dashboard/index.json)
+jobs/
+
+# Generated tasks: rebuilt deterministically with scripts/build_tasks.sh or `mendcad build-task`
+tasks/
+tasks_*/
+
+# Development-only baseline runs (the evaluation baselines are in runs_gen10/ and runs_physical/)
+runs/
+
+
+# Paper build products
+paper/*.zip
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out
+rescore/

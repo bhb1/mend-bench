@@ -1,0 +1,207 @@
+{
+  "part_id": "phys_hook",
+  "weak_step": "PART2_HOOK_WEAK.step",
+  "strong_step": "PART2_HOOK_STRONG.step",
+  "context_minimal": "A 3D-printed (PLA) part. It broke in service. Nothing is recorded about how it was mounted or what loaded it.",
+  "context": "A 3D-printed (PLA) wall hook. The flat plate is screwed to a wall through its two countersunk holes, with the curl at the bottom; a weight hangs in the bottom of the curl. The hook broke.",
+  "load_description": "Weight hanging in the bottom of the curl, pulling straight down along the wall (-Y); plate screwed to the wall, its lower part bearing on the wall.",
+  "load_case": {
+    "name": "hanging",
+    "fixed": [
+      {
+        "kind": "cylinder",
+        "center": [
+          0,
+          -6,
+          2.0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "radius": 2.25,
+        "half_length": 3.0
+      },
+      {
+        "kind": "cylinder",
+        "center": [
+          15,
+          -6,
+          2.0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "radius": 2.25,
+        "half_length": 3.0
+      }
+    ],
+    "rollers": [
+      [
+        {
+          "kind": "box",
+          "lo": [
+            -6,
+            -36,
+            -0.3
+          ],
+          "hi": [
+            21,
+            -15,
+            0.3
+          ]
+        },
+        2
+      ]
+    ],
+    "load": [
+      {
+        "kind": "box",
+        "lo": [
+          -1,
+          -43,
+          6
+        ],
+        "hi": [
+          16,
+          -41.5,
+          17
+        ]
+      }
+    ],
+    "force": [
+      0.0,
+      -100.0,
+      0.0
+    ],
+    "force_note": "FEA estimate of the weak part's breaking load; replace with the force you measured when it broke."
+  },
+  "hidden_tilt_deg": 15,
+  "interfaces": [
+    {
+      "name": "screw_0",
+      "kind": "hole",
+      "center": [
+        0,
+        -6,
+        1.0
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "radius": 2.25
+    },
+    {
+      "name": "screw_1",
+      "kind": "hole",
+      "center": [
+        15,
+        -6,
+        1.0
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "radius": 2.25
+    },
+    {
+      "name": "back_face",
+      "kind": "plane",
+      "point": [
+        7.5,
+        -16,
+        0
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ]
+    }
+  ],
+  "envelope": {
+    "lo": [
+      -5,
+      -48,
+      0
+    ],
+    "hi": [
+      20,
+      0,
+      25
+    ]
+  },
+  "keepouts": [
+    {
+      "kind": "cylinder",
+      "center": [
+        0,
+        -6,
+        15.05
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "radius": 4.5,
+      "half_length": 9.95
+    },
+    {
+      "kind": "cylinder",
+      "center": [
+        15,
+        -6,
+        15.05
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "radius": 4.5,
+      "half_length": 9.95
+    },
+    {
+      "kind": "box",
+      "lo": [
+        -6,
+        -34,
+        6
+      ],
+      "hi": [
+        21,
+        -20,
+        17.5
+      ]
+    },
+    {
+      "kind": "cylinder",
+      "center": [
+        7.5,
+        -36,
+        11.5
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "radius": 4.5,
+      "half_length": 9.0
+    }
+  ],
+  "mass_cap_factor": 1.1,
+  "constraints_text": "- Keep both small holes exactly as they are and keep the large flat back face flat and in place. Other features may move.\n- Stay inside a box 25 mm wide (the original's width), 48 mm long and 25 mm deep from the back face.\n- Leave room for a screwdriver: nothing more than 5 mm from the back face within 4.5 mm of either small hole's axis.\n- Keep the curl open: the gap between the plate and the tip, and the inside of the curl, must stay clear.",
+  "fea": {
+    "mesh_size": 1.0,
+    "exclusion": 2.0
+  }
+}

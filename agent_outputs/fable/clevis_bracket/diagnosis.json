@@ -1,0 +1,8 @@
+{
+ "failure_location": [
+  -6.4,
+  0.0,
+  4.35
+ ],
+ "cause": "Side load along the pin axis (the part held in the 12 mm gap pushing sideways on the pin/plates) bent the thin 3 mm upright plate about its root like a cantilever. The sharp plate-to-base corner on the gap side went into tension and the plate snapped off across its full 20 mm width, on a flat plane about 0.3 mm above the base top. The base was bolted through the two 5.5 mm holes and sat flat on its mounting surface."
+}

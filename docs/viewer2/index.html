@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mend-Bench part viewer</title>
+<meta name="claude:search" content="An interactive 3D viewer for thirteen benchmark parts that an AI agent had to repair: brackets, a hook, a hub, a clevis, a motor mount, a bellcrank, a hinge, a snap hook and more. For each part it shows the original part, the pieces it broke into, the point-cloud scans the agent was given, the reference strong design and the agent's reinforced redesign, with true and inferred loads drawn as arrows and the scores below.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm inspection sheet from an engineering lab; facts first, no decoration.
+   IDEA: the comparison plate in a failure-analysis report: what came in broken, the original, the fix, the candidate.
+   PICTURE: live 3D viewports: the scan pieces as received, then three versions turning together with load arrows.
+   COLOUR and TYPE: white, ink #121212, red #e3120b for the true load, slate #2e6f8e reference, copper for the agent; Source Serif 4 titles, Inter text.
+   LAYOUT: headline, part picker in two groups, scans row, comparison row, overlay toggles, then scores and notes. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#5b6670,#9fb0ba);--panel:light-dark(#e3ecf0,#18252c);--rule:light-dark(#c9d5db,#2a3a43);--red:#e3120b;--slate:light-dark(#2e6f8e,#6fb0cf);--cu:light-dark(#b8641f,#e39552);--grey:light-dark(#8c949b,#a7b0b6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.4vw,48px) max(5vw,16px);max-width:1340px;margin:0 auto}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:13px;padding:3px 10px;margin-bottom:14px}
+h1{font:600 clamp(28px,3.6vw,44px)/1.08 "Source Serif 4",Georgia,serif;margin:0 0 12px;text-wrap:balance;max-width:28ch}
+.lede{color:var(--mute);max-width:72ch;margin:0}
+.picker{margin:22px 0 14px;display:grid;gap:10px}
+.picker .grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.picker .gl{font-size:13px;color:var(--mute);width:9.5em;flex:none}
+.picker button,.tg{font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.picker button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.picker button i{font-style:normal;font-size:12px;font-variant-numeric:tabular-nums;color:var(--mute)}
+.picker button[aria-pressed=true] i{color:inherit;opacity:.75}
+button:focus-visible,.tg:focus-within{outline:3px solid var(--slate);outline-offset:2px}
+h2{font:600 22px/1.2 "Source Serif 4",Georgia,serif;margin:0 0 10px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:26px 0 10px}
+.sec p{margin:0;color:var(--mute);font-size:14px;max-width:70ch}
+.row{display:grid;gap:12px}
+.view{background:var(--panel);border-top:4px solid var(--c)}
+.view header{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 12px 0;font-size:14px}
+.view header b{font-weight:600}.view header span{color:var(--mute);white-space:nowrap}
+.cv{position:relative;height:clamp(260px,32vw,420px);touch-action:none}
+.cv canvas{position:absolute;inset:0;width:100%!important;height:100%!important;cursor:grab}
+.empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;text-align:center;padding:20px}
+.toggles{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tg input{width:18px;height:18px;accent-color:var(--ink)}
+.sw{width:22px;height:4px;background:var(--k)}.sw.dot{width:10px;height:10px;border-radius:50%}
+.hint{font-size:13px;color:var(--mute);margin:8px 0 0}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);border-top:1px solid var(--rule)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:7px 10px 7px 0;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-weight:600;font-size:13px;color:var(--mute)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.sub{padding-left:16px;color:var(--mute);font-size:14px}
+.bar{height:6px;background:var(--rule);margin-top:4px}.bar i{display:block;height:100%;background:var(--ink)}
+.note p{margin:0 0 10px;max-width:62ch}.flag{border-left:4px solid var(--red);padding:8px 12px;background:var(--panel)}
+@media(max-width:860px){.row{grid-template-columns:minmax(0,1fr)!important}.cv{height:300px}.grid2{grid-template-columns:minmax(0,1fr)}.picker .gl{width:100%}}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+<section class="band">
+  <span class="tab">Mend-Bench · Fable 5.2</span>
+  <h1 id="headline">Thirteen broken parts: what the agent was given, and what it made</h1>
+  <p class="lede">Pick a part to see it four ways: the original part and the pieces it broke into, the scans of those pieces exactly as the test hands them to the agent, and the repair, meaning the reference strong design next to Fable's reinforced part. Drag a view to turn it; scroll or pinch to zoom.</p>
+  <div class="picker" id="picker"><div class="grp"><span class="gl">Loading parts…</span></div></div>
+
+  <div class="sec"><h2>1 · The original part, and how it broke</h2><p>The pieces are pulled apart a little at the crack. These four 3D views turn together.</p></div>
+  <div class="row" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <div class="view" style="--c:var(--grey)"><header><b>Original (weak) part</b><span id="m-weak"></span></header><div class="cv" id="cv-weak"></div></div>
+    <div class="view" style="--c:var(--red)"><header><b>Broken pieces</b><span id="m-pieces"></span></header><div class="cv" id="cv-pieces"></div></div>
+  </div>
+
+  <div class="sec"><h2>2 · The scans the agent receives</h2><p id="scanline">One point cloud per piece, each in its own arbitrary pose.</p></div>
+  <div class="row" id="scanrow"></div>
+
+  <div class="sec"><h2>3 · The repair</h2><p>The reference strong design next to Fable's reinforced part, both in the original's frame.</p></div>
+  <div class="row" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <div class="view" style="--c:var(--slate)"><header><b>Reference strong part</b><span id="m-strong"></span></header><div class="cv" id="cv-strong"></div></div>
+    <div class="view" style="--c:var(--cu)"><header><b>Fable 5.2 reinforced</b><span id="m-fable"></span></header><div class="cv" id="cv-fable"></div></div>
+  </div>
+  <div class="toggles">
+    <label class="tg"><input type="checkbox" id="o-true" checked><span class="sw" style="--k:#e3120b"></span>True load</label>
+    <label class="tg"><input type="checkbox" id="o-fable" checked><span class="sw" style="--k:var(--cu)"></span>Fable's inferred load</label>
+    <label class="tg"><input type="checkbox" id="o-fix"><span class="sw dot" style="--k:var(--ink)"></span>Supports</label>
+    <label class="tg"><input type="checkbox" id="o-crack" checked><span class="sw dot" style="--k:#e3120b"></span>Crack origin</label>
+    <button class="tg" id="reset">Reset view</button>
+  </div>
+  <p class="hint">Arrows point along each force and end where it acts; their length is fixed, so read magnitudes in the table. Parts with several simultaneous loads (couples, levers) show one arrow per load.</p>
+</section>
+<section class="band grid2">
+  <div><h2 id="t-title">Scores</h2><table id="scores"></table></div>
+  <div class="note" id="note"></div>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const KEYS = ["weak", "pieces", "strong", "fable"], COL = {weak:0x9aa1a7, strong:0x4f8fae, fable:0xc8742a}, PIECE = [0x9aa1a7, 0xc9a27a, 0x8fa7b8, 0xb5a3c9], FRAG = [0x2e6f8e, 0xc8742a, 0x6a8f3a, 0x8a5fb0];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer;
+let INDEX = {}, P = null, cur = null; const cache = {};
+const camera = new THREE.PerspectiveCamera(32, 1, 0.5, 5000), views = {};
+
+function renderer(el){ const r = new THREE.WebGLRenderer({antialias:true, alpha:true}); r.setPixelRatio(Math.min(devicePixelRatio, 2)); el.appendChild(r.domElement); return r; }
+function deq(m, n){ const q = new Uint16Array(b64(m.v)), a = new Float32Array(q.length); for (let i = 0; i < q.length; i++) a[i] = m.lo[i % 3] + q[i] / 65535 * m.scale; return a; }
+function geom(m){ const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(deq(m), 3)); g.setIndex(new THREE.BufferAttribute(new Uint32Array(b64(m.f)), 1)); g.computeVertexNormals(); return g; }
+function arrow(at, f, len, color){
+  const d = new THREE.Vector3(...f); if (d.length() === 0) return new THREE.Group(); d.normalize();
+  const end = new THREE.Vector3(...at), a = new THREE.ArrowHelper(d, end.clone().addScaledVector(d, -len), len, color, len * 0.24, len * 0.12);
+  a.traverse(o => { if (o.material){ o.material.depthTest = false; o.material.transparent = true; } }); a.renderOrder = 10; return a;
+}
+function dot(at, r, color){ const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), new THREE.MeshBasicMaterial({color, depthTest:false, transparent:true})); m.position.set(...at); m.renderOrder = 11; return m; }
+
+KEYS.forEach(k => {
+  const el = document.getElementById("cv-" + k), r = renderer(el), scene = new THREE.Scene();
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 0.75)); const sun = new THREE.DirectionalLight(0xffffff, 0.75); scene.add(sun);
+  const ctl = new THREE.OrbitControls(camera, r.domElement); ctl.addEventListener("change", renderAll);
+  views[k] = {el, r, scene, sun, ctl, groups:{}};
+});
+const ro = new ResizeObserver(() => { renderAll(); SV.forEach(renderScan); }); KEYS.forEach(k => ro.observe(views[k].el));
+function renderAll(){
+  if (!P) return;
+  KEYS.forEach(k => { const v = views[k], w = v.el.clientWidth, h = v.el.clientHeight; if (!w || !h) return;
+    v.r.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); v.sun.position.copy(camera.position); v.r.render(v.scene, camera); });
+}
+
+let SV = [];
+function renderScan(v){ const w = v.el.clientWidth, h = v.el.clientHeight; if (!w || !h) return; v.r.setSize(w, h, false); v.cam.aspect = w / h; v.cam.updateProjectionMatrix(); v.r.render(v.scene, v.cam); }
+function showScans(p){
+  SV.forEach(v => { v.ctl.dispose(); v.r.dispose(); });
+  const row = document.getElementById("scanrow"), n = p.scans.length;
+  row.style.gridTemplateColumns = `repeat(${Math.min(n, 3)},minmax(0,1fr))`;
+  row.innerHTML = p.scan_info.map((f, i) => `<div class="view" style="--c:#${FRAG[i % 4].toString(16).padStart(6, "0")}"><header><b>${esc(f.file)}</b><span>${f.n.toLocaleString()} points · ${f.size.map(x => x.toFixed(0)).join(" × ")} mm</span></header><div class="cv" id="cv-scan${i}"></div></div>`).join("");
+  document.getElementById("scanline").textContent = `${n} point cloud${n === 1 ? "" : "s"}, one per piece, each in its own arbitrary pose and framed on its own here (about 40% of the points, shaded by the scan's normals).`;
+  const L = new THREE.Vector3(0.45, -0.55, 0.7).normalize();
+  SV = p.scans.map((s, i) => {
+    const v = {el:document.getElementById("cv-scan" + i), scene:new THREE.Scene(), cam:new THREE.PerspectiveCamera(32, 1, 0.5, 10000)};
+    v.r = renderer(v.el); v.ctl = new THREE.OrbitControls(v.cam, v.r.domElement); v.ctl.addEventListener("change", () => renderScan(v));
+    const a = deq(s), nb = new Int8Array(b64(s.nrm)), col = new Float32Array(a.length), base = new THREE.Color(FRAG[i % 4]);
+    for (let k = 0; k < s.n; k++){ const sh = 0.55 + 0.6 * Math.abs((nb[3*k] * L.x + nb[3*k+1] * L.y + nb[3*k+2] * L.z) / 127); col[3*k] = base.r * sh; col[3*k+1] = base.g * sh; col[3*k+2] = base.b * sh; }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(a, 3)); g.setAttribute("color", new THREE.BufferAttribute(col, 3)); g.computeBoundingBox();
+    const sz = g.boundingBox.getSize(new THREE.Vector3()).length(), c = g.boundingBox.getCenter(new THREE.Vector3());
+    v.scene.add(new THREE.Points(g, new THREE.PointsMaterial({size:sz * 0.014, vertexColors:true})));
+    v.cam.up.set(0, 0, 1); v.cam.near = sz * 0.01; v.cam.far = sz * 20;
+    v.cam.position.copy(c).add(new THREE.Vector3(0.9, -1.2, 0.7).normalize().multiplyScalar(sz * 1.9));
+    v.ctl.target.copy(c); v.ctl.update(); new ResizeObserver(() => renderScan(v)).observe(v.el); renderScan(v);
+    return v;
+  });
+}
+
+function showParts(p){
+  const box = new THREE.Box3();
+  KEYS.forEach(k => {
+    const v = views[k];
+    if (v.mesh){ v.scene.remove(v.mesh); v.mesh.traverse(o => o.geometry && o.geometry.dispose()); v.mesh = null; }
+    Object.values(v.groups).forEach(g => v.scene.remove(g)); v.groups = {};
+    v.el.querySelector(".empty")?.remove();
+    if (k === "pieces"){
+      v.mesh = new THREE.Group();
+      (p.pieces || []).forEach((m, i) => v.mesh.add(new THREE.Mesh(geom(m), new THREE.MeshStandardMaterial({color:PIECE[i % 4], roughness:0.75, metalness:0.0}))));
+      v.scene.add(v.mesh); return;
+    }
+    const m = p.meshes[k];
+    if (!m){ v.el.insertAdjacentHTML("beforeend", `<div class="empty">No reinforced part was saved.<br>${esc(p.scores.reason)}</div>`); return; }
+    v.mesh = new THREE.Mesh(geom(m), new THREE.MeshStandardMaterial({color:COL[k], roughness:0.62, metalness:0.05}));
+    v.scene.add(v.mesh); v.mesh.geometry.computeBoundingBox(); box.union(v.mesh.geometry.boundingBox);
+  });
+  const size = box.getSize(new THREE.Vector3()).length(), L = size * 0.42;
+  KEYS.forEach(k => {
+    const g = {true:new THREE.Group(), fable:new THREE.Group(), fix:new THREE.Group(), crack:new THREE.Group()};
+    if (k !== "pieces") p.true_loads.forEach(l => g.true.add(arrow(l.at, l.f, L, 0xe3120b)));
+    if (k === "fable") p.fable_loads.forEach(l => g.fable.add(arrow(l.at, l.f, L * 0.85, 0xd9822b)));
+    if (k !== "pieces") p.fixed.forEach(c => g.fix.add(dot(c, size * 0.02, 0x121212)));
+    if (k !== "pieces") g.crack.add(dot(p.crack, size * 0.028, 0xe3120b));
+    views[k].groups = g; Object.values(g).forEach(x => views[k].scene.add(x));
+  });
+  views._box = box; views._size = size;
+  const sf = k => p.sf[k] != null ? ` · SF ${p.sf[k].toFixed(2)}` : "";
+  document.getElementById("m-pieces").textContent = `${(p.pieces || []).length} pieces`;
+  document.getElementById("m-weak").textContent = `${p.mass.weak.toFixed(1)} g${sf("weak")}`;
+  document.getElementById("m-strong").textContent = `${p.mass.strong.toFixed(1)} g${sf("strong")}`;
+  document.getElementById("m-fable").textContent = p.mass.fable != null ? `${(+p.mass.fable).toFixed(1)} g of ${p.mass.cap} allowed${sf("fable")}` : "";
+  resetCam(); applyToggles();
+}
+function resetCam(){
+  if (!views._box || views._box.isEmpty()) return;
+  const c = views._box.getCenter(new THREE.Vector3()), s = views._size, up = new THREE.Vector3(...P.up);
+  camera.up.copy(up);
+  const side = Math.abs(up.z) > 0.5 ? new THREE.Vector3(1.1, -1.4, 0) : new THREE.Vector3(1.1, 0, 1.4);
+  camera.position.copy(c).add(side.normalize().multiplyScalar(s * 1.5)).addScaledVector(up, s * 0.7);
+  camera.near = s * 0.02; camera.far = s * 20; camera.updateProjectionMatrix();
+  KEYS.forEach(k => { views[k].ctl.target.copy(c); views[k].ctl.update(); }); renderAll();
+}
+const on = id => document.getElementById(id).checked;
+function applyToggles(){ KEYS.forEach(k => { const g = views[k].groups; if (!g.true) return; g.true.visible = on("o-true"); g.fable.visible = on("o-fable"); g.fix.visible = on("o-fix"); g.crack.visible = on("o-crack"); }); renderAll(); }
+
+const SUB = {supports:"Supports", contact:"Contact", load_location:"Load location", direction:"Direction", magnitude:"Magnitude", fracture_consistency:"Explains the crack"};
+const pct = v => `<div class="bar"><i style="width:${Math.round((v || 0) * 100)}%"></i></div>`;
+const N = f => `${Math.hypot(...f).toFixed(f.some(x => Math.abs(x) >= 10) ? 0 : 1)} N`;
+function table(pid, p){
+  const s = p.scores;
+  document.getElementById("t-title").textContent = `Scores · ${p.label}`;
+  const sub = Object.entries(SUB).map(([k, n]) => `<tr><td class="sub">${n}</td><td class="n">${s.sub[k] == null ? "–" : s.sub[k].toFixed(2)}</td></tr>`).join("");
+  document.getElementById("scores").innerHTML = `<thead><tr><th>Stage</th><th style="text-align:right">Score</th></tr></thead><tbody>
+    <tr><td>Restore (shape and mating faces)${pct(s.restore)}</td><td class="n">${(+s.restore).toFixed(3)}</td></tr>
+    <tr><td>Reinforce${s.reinforce === 0 && s.reason ? ` <span style="color:var(--mute)">(${esc(s.reason)})</span>` : ""}${pct(s.reinforce)}</td><td class="n">${(+s.reinforce).toFixed(3)}</td></tr>
+    <tr><td>Load inference${pct(s.loads)}</td><td class="n">${(+s.loads).toFixed(3)}</td></tr>${sub}
+    <tr><td>True loads</td><td class="n">${p.true_loads.map(l => N(l.f)).join(" + ")}</td></tr>
+    <tr><td>Fable's loads</td><td class="n">${p.fable_loads.length ? p.fable_loads.map(l => N(l.f)).join(" + ") : "none"}</td></tr></tbody>`;
+  document.getElementById("note").innerHTML = `<h2>What happened</h2>` + (p.note || "<p>No notes yet.</p>");
+}
+
+async function show(pid){
+  if (!INDEX[pid]) pid = Object.keys(INDEX)[0];
+  cur = pid;
+  document.querySelectorAll("#picker button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === pid));
+  if (location.hash.slice(1) !== pid) history.replaceState(null, "", "#" + pid);
+  const p = cache[pid] || (cache[pid] = await fetch(`data/${pid}.json`).then(r => r.json()));
+  if (cur !== pid) return;
+  P = p; showScans(p); showParts(p); table(pid, p);
+}
+function picker(){
+  const groups = {printed:"Your printed parts", harder:"Harder set"};
+  document.getElementById("picker").innerHTML = Object.entries(groups).map(([g, name]) => {
+    const ids = Object.keys(INDEX).filter(k => INDEX[k].group === g);
+    if (!ids.length) return "";
+    return `<div class="grp" role="group" aria-label="${name}"><span class="gl">${name}</span>` + ids.map(k => {
+      const s = INDEX[k].scores; return `<button data-p="${esc(k)}" aria-pressed="false">${esc(INDEX[k].label)} <i>${(+s.restore).toFixed(2)} · ${(+s.reinforce).toFixed(2)} · ${(+s.loads).toFixed(2)}</i></button>`;
+    }).join("") + `</div>`;
+  }).join("") + `<p class="hint" style="margin:0">Numbers on each button: restore · reinforce · load inference.</p>`;
+  document.querySelectorAll("#picker button").forEach(b => b.addEventListener("click", () => show(b.dataset.p)));
+}
+["o-true", "o-fable", "o-fix", "o-crack"].forEach(id => document.getElementById(id).addEventListener("change", applyToggles));
+document.getElementById("reset").addEventListener("click", resetCam);
+addEventListener("hashchange", () => { const h = location.hash.slice(1); if (h && h !== cur && INDEX[h]) show(h); });
+fetch("index.json").then(r => r.json()).then(d => { INDEX = d; picker(); show(location.hash.slice(1)); })
+  .catch(() => { document.getElementById("picker").innerHTML = `<div class="grp"><span class="gl">Couldn't load the parts.</span></div>`; });
+}
+</script>
+</body>
+</html>

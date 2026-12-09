@@ -1,0 +1,8 @@
+{
+ "failure_location": [
+  35.0,
+  -0.4,
+  1.5
+ ],
+ "cause": "Flat T-plate bolted through the four holes of its cross-bar; the stem was levered sideways in the plane of the plate by a load on its two holes (about 350 N, +X with a slight pull away from the bar). In-plane bending of the stem put the sharp re-entrant corner between stem and bar (x=35, y=0) in tension; a brittle crack started there and ran through the junction at about 23 degrees to the bar axis (crack-plane normal about [-0.40, 0.92, 0]), passing the top of the hole at (65,10) and exiting the top edge near x=82."
+}

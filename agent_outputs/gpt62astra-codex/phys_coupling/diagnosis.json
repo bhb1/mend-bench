@@ -1,0 +1,8 @@
+{
+  "failure_location": [
+    25.7,
+    0,
+    64.6
+  ],
+  "cause": "In-plane bending concentrated tensile stress on the outside of the bend, where the curved wall meets the tube-supported straight socket. The predicted opening crack is nearly normal to the fixed tube axis."
+}

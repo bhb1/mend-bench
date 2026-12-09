@@ -1,0 +1,8 @@
+{
+  "failure_location": [
+    53.6,
+    -4.4,
+    3.2
+  ],
+  "cause": "The ring bore restrains the arm while the load on the two-hole pad bends it toward negative Z. The abrupt change of section at the ring puts the positive-Z arm surface in tension. The predicted crack starts near the negative-Y edge of this junction."
+}

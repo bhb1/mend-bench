@@ -1,0 +1,8 @@
+{
+  "failure_location": [
+    -10.6,
+    -1.4,
+    5.5
+  ],
+  "cause": "The upright fractured across its 4 mm thickness just above the base. A horizontal bearing load at the cross-pin bends the upright. For the modeled +X direction, the highest calculated tension is on the negative-X edge of that junction."
+}

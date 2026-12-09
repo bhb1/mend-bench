@@ -1,0 +1,188 @@
+{
+  "part_id": "tee_plate",
+  "restore": {
+    "valid": true,
+    "reason": "ok",
+    "score": 0.9989,
+    "iou": 0.9988,
+    "chamfer_mm": 0.3774,
+    "fracture_zone_chamfer_mm": 0.3838,
+    "interfaces": {
+      "per_interface": {
+        "bar_hole_0": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "bar_hole_1": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "bar_hole_2": {
+          "pass_rate": 0.9966666666666667,
+          "ok": true
+        },
+        "bar_hole_3": {
+          "pass_rate": 0.9966666666666667,
+          "ok": true
+        },
+        "stem_hole_0": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "stem_hole_1": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "underside": {
+          "pass_rate": 1.0,
+          "ok": true
+        }
+      },
+      "all_ok": true,
+      "mean_pass_rate": 0.9990476190476191
+    },
+    "volume_ratio": 1.0,
+    "alignment_rms_mm": 0.3671
+  },
+  "reinforce": {
+    "valid": true,
+    "reason": "ok",
+    "alignment": "restored_frame",
+    "interfaces": {
+      "per_interface": {
+        "bar_hole_0": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "bar_hole_1": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "bar_hole_2": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "bar_hole_3": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "stem_hole_0": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "stem_hole_1": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "underside": {
+          "pass_rate": 1.0,
+          "ok": true
+        }
+      },
+      "all_ok": true,
+      "mean_pass_rate": 1.0
+    },
+    "constraints": {
+      "envelope_ok": true,
+      "bbox": [
+        [
+          -45.008,
+          -44.998,
+          -0.005
+        ],
+        [
+          44.996,
+          20.013,
+          4.803
+        ]
+      ],
+      "keepouts_ok": true,
+      "keepout_intrusion_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_ok": true,
+      "mass_g": 15.312,
+      "mass_cap_g": 15.43
+    },
+    "gates": {
+      "interfaces_ok": true,
+      "envelope_ok": true,
+      "keepouts_ok": true,
+      "mass_ok": true
+    },
+    "score": 0.8377,
+    "fea": {
+      "service": {
+        "safety_factor": 1.674,
+        "strong_safety_factor": 1.986,
+        "weak_safety_factor": 1.014,
+        "ratio_to_strong": 0.8428,
+        "hot_spot_stress_mpa": 23.9,
+        "hidden": false,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_a+": {
+        "safety_factor": 1.649,
+        "strong_safety_factor": 1.989,
+        "weak_safety_factor": 0.986,
+        "ratio_to_strong": 0.8295,
+        "hot_spot_stress_mpa": 24.25,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_a-": {
+        "safety_factor": 1.775,
+        "strong_safety_factor": 2.136,
+        "weak_safety_factor": 1.076,
+        "ratio_to_strong": 0.831,
+        "hot_spot_stress_mpa": 22.54,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_b+": {
+        "safety_factor": 1.733,
+        "strong_safety_factor": 2.056,
+        "weak_safety_factor": 1.049,
+        "ratio_to_strong": 0.8426,
+        "hot_spot_stress_mpa": 23.09,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_b-": {
+        "safety_factor": 1.733,
+        "strong_safety_factor": 2.056,
+        "weak_safety_factor": 1.049,
+        "ratio_to_strong": 0.8429,
+        "hot_spot_stress_mpa": 23.08,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      }
+    },
+    "survives_all_loads": true,
+    "efficiency_vs_strong": 0.7971
+  },
+  "load_inference": {
+    "provided": false,
+    "score": 0.0
+  },
+  "diagnosis": {
+    "provided": false
+  },
+  "mendscore": 0.8368,
+  "summary": {
+    "mendscore": 0.8368,
+    "restore": 0.9989,
+    "reinforce": 0.8377,
+    "load_inference": 0.0
+  }
+}

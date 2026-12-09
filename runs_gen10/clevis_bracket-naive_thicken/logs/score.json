@@ -1,0 +1,177 @@
+{
+  "part_id": "clevis_bracket",
+  "restore": {
+    "valid": true,
+    "reason": "ok",
+    "score": 0.9994,
+    "iou": 0.9988,
+    "chamfer_mm": 0.3958,
+    "fracture_zone_chamfer_mm": 0.3937,
+    "interfaces": {
+      "per_interface": {
+        "bolt_left": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "bolt_right": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "pin_bore": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "ear_inner_a": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "ear_inner_b": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "base_face": {
+          "pass_rate": 1.0,
+          "ok": true
+        }
+      },
+      "all_ok": true,
+      "mean_pass_rate": 1.0
+    },
+    "volume_ratio": 1.0,
+    "alignment_rms_mm": 0.3852
+  },
+  "reinforce": {
+    "valid": true,
+    "reason": "ok",
+    "alignment": "restored_frame",
+    "interfaces": {
+      "per_interface": {
+        "bolt_left": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "bolt_right": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "pin_bore": {
+          "pass_rate": 1.0,
+          "ok": true
+        },
+        "ear_inner_a": {
+          "pass_rate": 0.9266666666666666,
+          "ok": true
+        },
+        "ear_inner_b": {
+          "pass_rate": 0.9433333333333334,
+          "ok": true
+        },
+        "base_face": {
+          "pass_rate": 1.0,
+          "ok": true
+        }
+      },
+      "all_ok": true,
+      "mean_pass_rate": 0.9783333333333334
+    },
+    "constraints": {
+      "envelope_ok": true,
+      "bbox": [
+        [
+          -27.996,
+          -15.001,
+          -0.006
+        ],
+        [
+          28.007,
+          15.006,
+          40.013
+        ]
+      ],
+      "keepouts_ok": true,
+      "keepout_intrusion_mm3": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_ok": true,
+      "mass_g": 18.695,
+      "mass_cap_g": 20.04
+    },
+    "gates": {
+      "interfaces_ok": true,
+      "envelope_ok": true,
+      "keepouts_ok": true,
+      "mass_ok": true
+    },
+    "score": 0.6786,
+    "fea": {
+      "service": {
+        "safety_factor": 2.079,
+        "strong_safety_factor": 2.999,
+        "weak_safety_factor": 1.024,
+        "ratio_to_strong": 0.6931,
+        "hot_spot_stress_mpa": 19.24,
+        "hidden": false,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_a+": {
+        "safety_factor": 2.356,
+        "strong_safety_factor": 3.693,
+        "weak_safety_factor": 1.214,
+        "ratio_to_strong": 0.638,
+        "hot_spot_stress_mpa": 16.98,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_a-": {
+        "safety_factor": 1.944,
+        "strong_safety_factor": 2.638,
+        "weak_safety_factor": 0.911,
+        "ratio_to_strong": 0.7371,
+        "hot_spot_stress_mpa": 20.57,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_b+": {
+        "safety_factor": 1.324,
+        "strong_safety_factor": 1.762,
+        "weak_safety_factor": 0.606,
+        "ratio_to_strong": 0.7511,
+        "hot_spot_stress_mpa": 30.22,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      },
+      "hidden_tilt_b-": {
+        "safety_factor": 3.364,
+        "strong_safety_factor": 5.863,
+        "weak_safety_factor": 1.931,
+        "ratio_to_strong": 0.5736,
+        "hot_spot_stress_mpa": 11.89,
+        "hidden": true,
+        "ok": true,
+        "error": ""
+      }
+    },
+    "survives_all_loads": true,
+    "efficiency_vs_strong": 0.767
+  },
+  "load_inference": {
+    "provided": false,
+    "score": 0.0
+  },
+  "diagnosis": {
+    "provided": false
+  },
+  "mendscore": 0.6782,
+  "summary": {
+    "mendscore": 0.6782,
+    "restore": 0.9994,
+    "reinforce": 0.6786,
+    "load_inference": 0.0
+  }
+}
